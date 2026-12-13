@@ -4,199 +4,1334 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What LED strip do I have?</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141a2b'/%3E%3Crect x='5' y='25' width='54' height='14' rx='7' fill='%232a3350'/%3E%3Ccircle cx='15' cy='32' r='9' fill='%23ff3b6b' opacity='.3'/%3E%3Ccircle cx='27' cy='32' r='9' fill='%23ff9a1f' opacity='.3'/%3E%3Ccircle cx='39' cy='32' r='9' fill='%232fd37a' opacity='.3'/%3E%3Ccircle cx='51' cy='32' r='9' fill='%230a9bff' opacity='.3'/%3E%3Ccircle cx='15' cy='32' r='5' fill='%23ff3b6b'/%3E%3Ccircle cx='27' cy='32' r='5' fill='%23ff9a1f'/%3E%3Ccircle cx='39' cy='32' r='5' fill='%232fd37a'/%3E%3Ccircle cx='51' cy='32' r='5' fill='%230a9bff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap">
+<meta name="description" content="Answer a few questions about your LED strip to find out which type you have, its voltage, what you can do with it and what controller you need.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxFRCBzdHJpcCBxdWl6OiBkb3R0ZWQgcXVlc3Rpb24gbWFyayBpbiBzdHJpcCBjb2xvdXJzIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icXVpekJnIiB4MT0iMCIgeTE9IjAiIHgyPSI2NCIgeTI9IjY0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFiMTAzOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzZDFkNmIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI3F1aXpCZykiLz4KICA8Zz4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjAiIHI9IjQuNiIgZmlsbD0iI2ZmNGQ2ZCIvPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIxNSIgcj0iNC42IiBmaWxsPSIjZmY5ZjQzIi8+CiAgICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjIwIiByPSI0LjYiIGZpbGw9IiNmZmUwNjYiLz4KICAgIDxjaXJjbGUgY3g9IjQxIiBjeT0iMzAiIHI9IjQuNiIgZmlsbD0iIzRhZGU4MCIvPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzNCIgcj0iNC42IiBmaWxsPSIjMzhiZGY4Ii8+CiAgICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjQzIiByPSI0LjYiIGZpbGw9IiNhNzhiZmEiLz4KICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iNTIiIHI9IjQuNiIgZmlsbD0iI2Y0NzJiNiIvPgogIDwvZz4KPC9zdmc+Cg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eef1f6;--card:#fff;--ink:#141a2b;--mute:#566077;--line:#d5dae6;--a:#0a7cff;--warn:#fff3d6;--warnink:#6b4a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d111c;--card:#161c2c;--ink:#e8ecf6;--mute:#9aa5c0;--line:#2a3350;--a:#4da3ff;--warn:#3a2f10;--warnink:#f1d58a}}
-:root[data-theme="dark"]{--bg:#0d111c;--card:#161c2c;--ink:#e8ecf6;--mute:#9aa5c0;--line:#2a3350;--a:#4da3ff;--warn:#3a2f10;--warnink:#f1d58a}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:24px 18px 48px}
-h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
-h1{font-size:2.2rem;font-weight:800;letter-spacing:-.02em}
-.sub{color:var(--mute);margin:8px 0 22px}
-.strip{display:flex;gap:6px;margin:0 0 22px}
-.strip i{flex:1;height:10px;border-radius:5px;background:var(--line);transition:background .3s,box-shadow .3s}
-.strip i.on{background:var(--c);box-shadow:0 0 10px var(--c)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-h2{font-size:1.5rem;font-weight:700;margin-bottom:6px}
-.help{color:var(--mute);margin:0 0 16px}
+:root{
+  --bg:#eef1f6;--card:#fff;--ink:#141a2b;--mute:#55607a;--line:#d7dce8;
+  --a:#0a7cff;--on:#2fd37a;--mid:#0a9bff;--low:#ff9a1f;
+  --warn-bg:#fff4d6;--warn-ink:#6b4a00;--warn-line:#ecc766;
+  --rad:16px;--rad-s:10px;
+  --shadow:0 1px 2px rgba(20,26,43,.05),0 12px 32px -20px rgba(20,26,43,.45);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1017;--card:#161d2b;--ink:#e9edf6;--mute:#9aa6c0;--line:#2b3548;
+    --warn-bg:#3a2f10;--warn-ink:#f4dc99;--warn-line:#6b551d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1017;--card:#161d2b;--ink:#e9edf6;--mute:#9aa6c0;--line:#2b3548;
+  --warn-bg:#3a2f10;--warn-ink:#f4dc99;--warn-line:#6b551d;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:0 18px env(safe-area-inset-bottom,0px);
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:680px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 0 40px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+h1{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;font-size:clamp(1.85rem,6vw,2.4rem);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0}
+h1 button{font:inherit;letter-spacing:inherit;line-height:inherit;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;border-radius:6px}
+h1 button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+h1 button:focus-visible{outline:3px solid var(--a);outline-offset:4px}
+h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0}
+h2{font-size:clamp(1.35rem,4.4vw,1.6rem);font-weight:700;margin-bottom:8px;outline:none}
+h2:focus-visible{outline:2px solid var(--a);outline-offset:6px;border-radius:4px}
+h3{font-size:1.02rem;font-weight:700;margin:22px 0 6px}
+.sub{color:var(--mute);margin:10px 0 0;max-width:46ch}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:1.2em}
+li{margin:4px 0}
+.tbtn{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:8px 14px;font:600 .82rem Figtree,system-ui,sans-serif;cursor:pointer}
+.tbtn:hover{color:var(--ink);border-color:var(--a)}
+.progress{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.strip{display:flex;gap:5px;flex:1}
+.strip i{flex:1;height:8px;border-radius:99px;background:var(--line);transition:background .3s,box-shadow .3s}
+.strip i.on{background:var(--c);box-shadow:0 0 10px -1px var(--c)}
+.step{font-size:.75rem;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:clamp(18px,4.2vw,28px);box-shadow:var(--shadow)}
+.help{color:var(--mute);margin:0 0 18px}
 .opts{display:grid;gap:10px}
-.opts.grid{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.opts.grid{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
 button{font:inherit;color:inherit;cursor:pointer}
-.opt{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:14px;text-align:left;font-weight:600}
-.opt:hover{border-color:var(--a)}
-.opt small{display:block;font-weight:400;color:var(--mute)}
-.opt.n{text-align:center;font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;padding:12px 6px}
-.opt.n small{font:400 .8rem Figtree,sans-serif}
+.opt{display:block;width:100%;min-height:48px;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--rad-s);padding:14px 16px;text-align:left;font-weight:600;font-size:1rem;transition:border-color .15s,background .15s,transform .08s}
+.opt:hover{border-color:var(--a);background:var(--card)}
+.opt:active{transform:scale(.99)}
+.opt small{display:block;font-weight:400;color:var(--mute);margin-top:3px;font-size:.9rem;line-height:1.4}
+.opt.n{text-align:center;font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:1.5rem;padding:12px 6px;line-height:1.15}
+.opt.n small{font-weight:600;font-size:.76rem;letter-spacing:.02em}
+.opt.txt{font-family:Figtree,system-ui,sans-serif;font-size:.95rem;font-weight:600;text-align:center;padding:14px 8px;line-height:1.3}
+.opts.grid .opt.txt{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.15rem}
+.opts.grid .opt.txt small{font-size:.9rem;margin:0}
 button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.pads{display:block;margin:0 auto 12px;max-width:100%}
-.link{background:none;border:0;color:var(--a);padding:8px 0;font-weight:600;text-decoration:underline}
-.row{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.tags span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.9rem}
-.tags span.c3{border-color:#2fd37a}.tags span.c2{border-color:var(--a)}.tags span.c1{border-color:#ff9a1f}
-h3{font-size:1.05rem;margin:20px 0 6px}
-ul{margin:0;padding-left:1.2em}li{margin:4px 0}
-.warn{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;margin-top:14px}
-.mrow{margin:12px 0 0}.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%}.mrow small{color:var(--mute)}.cta{background:var(--a);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600}
-.ghost{background:none;border:2px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pads{display:block;margin:0 auto 16px;max-width:100%;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:600}
+.tags .c1,.tags .c2,.tags .c3{display:inline-flex;align-items:center}
+.tags .c1::before,.tags .c2::before,.tags .c3::before{content:"";width:8px;height:8px;border-radius:50%;margin-right:7px;flex:0 0 auto}
+.tags .c1{border-color:var(--low)}.tags .c1::before{background:var(--low)}
+.tags .c2{border-color:var(--mid)}.tags .c2::before{background:var(--mid)}
+.tags .c3{border-color:var(--on)}.tags .c3::before{background:var(--on)}
+.facts{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin:16px 0 6px}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact span{display:block;color:var(--mute);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.fact b{display:block;font-size:1.02rem;font-weight:700;margin-top:2px}
+.mrow{margin:12px 0 0}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.mrow small{display:block;color:var(--mute);margin-top:6px;font-size:.82rem}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:.95rem}
+.warn b{display:block;margin-bottom:3px}
+.warn p:last-child,.warn ol:last-child,.warn ul:last-child{margin-bottom:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.row.end{justify-content:space-between}
+.cta{background:var(--a);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600;min-height:46px;flex:1 1 auto}
+.cta:hover{filter:brightness(1.08)}
+.ghost{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px}
+.ghost:hover{border-color:var(--a)}
+.link{background:none;border:0;color:var(--a);padding:8px 0;font-weight:600;text-decoration:underline;min-height:40px}
+.foot{color:var(--mute);font-size:.82rem;margin:22px 0 0;text-align:center}
+a{color:var(--a);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+details.deep{border:1px solid var(--line);border-radius:12px;margin-top:14px;background:var(--bg)}
+details.deep>summary{list-style:none;cursor:pointer;padding:13px 16px;font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:700;font-size:1rem;display:flex;align-items:center;gap:10px}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"+";font-size:1.25rem;color:var(--mute);line-height:1;margin-left:auto}
+details.deep[open]>summary::after{content:"\2212"}
+details.deep[open]>summary{border-bottom:1px solid var(--line)}
+details.deep .body{padding:14px 16px 16px}
+details.deep .body>:first-child{margin-top:0}
+.calc{margin:10px 0 0}
+.calc-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-in label{display:block;font-size:.76rem;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.calc-in input{display:block;width:100%;margin-top:5px;font:600 1.05rem Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+.calc-in input:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+.seg{display:flex;gap:6px;margin:14px 0 2px;flex-wrap:wrap}
+.seg button{flex:1 1 90px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 10px;font-size:.85rem;font-weight:600;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}
+.fine{color:var(--mute);font-size:.82rem;margin:10px 0 0}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.88rem}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.tbl tr:last-child td{border-bottom:0}
+.tier{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.tier b{display:block;font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:1rem;margin-bottom:5px}
+.tier ul{margin:0;padding-left:1.2em}
+.tier p{margin:8px 0 0}
+pre.code{background:#10151f;color:#dbe4f3;border:1px solid #2b3548;border-radius:10px;padding:12px 14px;overflow:auto;font:500 .78rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0}
+.shop{list-style:none;margin:8px 0 0;padding:0}
+.shop li{border-top:1px solid var(--line);padding:10px 0}
+.shop li:first-child{border-top:0}
+.shop b{display:block}
+.shop span{display:block;color:var(--mute);font-size:.86rem;margin:2px 0 6px}
+.shop a{color:var(--a);font-size:.86rem;font-weight:600;margin-right:14px}
+.shop li.own b{color:var(--mute)}
+.own-tag{display:block;font-style:normal;color:var(--on);font-size:.86rem;font-weight:600;margin-top:3px}
+.pill{font-size:.72rem;font-weight:600;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0}
+.plabel{font-size:.74rem;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+.presets button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;font-size:.84rem;font-weight:600;min-height:38px}
+.presets button[aria-pressed="true"]{border-color:var(--a);color:var(--a);background:var(--bg)}
+.calc-in select{display:block;width:100%;margin-top:5px;font:600 1rem Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+.calc-in select:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+.tv{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:end;margin:12px 0 0}
+.tv[hidden]{display:none}
+.tv label{display:block;font-size:.76rem;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.tv input{display:block;width:100%;margin-top:5px;font:600 1.05rem Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+.tv input:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+.tv p{margin:0 0 12px}
+@media(max-width:520px){.tv{grid-template-columns:1fr}.tv p{margin:8px 0 0}}
+.fig{margin:0 0 16px}
+.fig svg{display:block;width:100%;max-width:420px;height:auto;color:var(--ink)}
+.fig figcaption{color:var(--mute);font-size:.82rem;margin-top:6px;max-width:42ch}
+.diagram{display:block;width:100%;height:auto;margin:10px 0 2px;color:var(--ink);font-family:Figtree,system-ui,sans-serif}
+.diagram text,.fig text{font-size:13px;fill:currentColor}
+.diagram .lbl,.fig .lbl{font-size:11px;fill:var(--mute)}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:8px 0;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.95rem}
+.check input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--a)}
+.sec{display:flex;gap:12px;align-items:flex-start}
+.secbody{flex:1;min-width:0;order:1}
+.pk{display:inline-flex;flex:0 0 auto;align-items:center;margin:4px 0 0 auto;cursor:pointer;order:2}
+.pk input{width:15px;height:15px;margin:0;accent-color:var(--a);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@page{margin:12mm 10mm}
+@media print{
+  :root[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--shadow:none;--warn-bg:#fff;--warn-ink:#000;--warn-line:#999}
+  body{padding:0;font-size:9.5pt;line-height:1.35}
+  .tbtn,.progress,.row,.link,.foot,.presets,.seg,.tv,.calc-in,.shop a,.sub,.pk,.noprint{display:none!important}
+  .print-off{display:none!important}
+  .card{border:0;box-shadow:none;padding:0}
+  main{max-width:none;padding:0}
+  h1{font-size:16pt}
+  h2{font-size:13pt;margin:0 0 3pt}
+  h2,h3{break-after:avoid}
+  h3{font-size:10.5pt;margin:7pt 0 2pt}
+  p,ul,ol{margin-bottom:5pt}
+  li{margin:1pt 0}
+  .help{font-size:9pt;margin-bottom:6pt}
+  a{color:#000}
+  .facts{gap:5px;margin:5pt 0 2pt;break-inside:avoid}
+  .fact{padding:5px 7px}
+  .fact b{font-size:9.5pt}
+  .tags{margin:4pt 0 2pt}
+  .warn{padding:8px 10px;margin-top:7pt;font-size:9pt}
+  .tier{padding:7px 9px;margin:5pt 0}
+  .shop li{padding:4px 0}
+  .check li{padding:3px 0}
+  .warn,.fact,.tier,.shop li,.check li,details.deep,pre.code,.diagram,tr{break-inside:avoid;border-color:#bbb}
+  details.deep{margin-top:7pt}
+  details.deep>summary{padding:7px 10px;font-size:10pt}
+  details.deep .body{padding:5pt 0 0}
+  details.deep>summary::after,details.deep[open]>summary::after{content:""}
+  pre.code{background:#fff;color:#000;border-color:#bbb;white-space:pre-wrap;font-size:8pt;padding:8px}
+  .diagram{max-width:100%;height:auto;margin:4pt 0}
+  .check input{appearance:none;-webkit-appearance:none;width:11px;height:11px;border:1px solid #000;border-radius:2px;background:#fff}
+}
 </style>
 </head>
 <body>
 <main>
-  <h1>What LED strip do I have?</h1>
-  <p class="sub">Answer a few questions by looking at your strip. No tools or tech knowledge needed. "Not sure" is always fine.</p>
-  <div class="strip" id="strip" aria-hidden="true"></div>
+  <header class="top">
+    <div>
+      <h1><button id="home" type="button" title="Start again from the first question">What LED strip do I have?</button></h1>
+      <p class="sub">Look at your strip and answer a few questions. No tools and no tech knowledge needed. "Not sure" is always fine.</p>
+    </div>
+    <button class="tbtn" id="theme" type="button">Theme: auto</button>
+  </header>
+
+  <div class="progress">
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <p class="step" id="step">Step 1</p>
+  </div>
+
   <section class="card" id="card" aria-live="polite"></section>
+
+  <p class="foot">For 5 V, 12 V and 24 V strips. Not for strips that plug straight into a wall socket.</p>
 </main>
+
 <script>
+(function(){
+'use strict';
+
 var COLS=['#ff3b6b','#ff9a1f','#2fd37a','#0a9bff'];
-var $=function(id){return document.getElementById(id)};
+var THEMES=['auto','light','dark'],ti=0,KEY='ledstrip.theme';
+function $(id){return document.getElementById(id)}
 var S,H=[];
-function reset(){S={pins:null,kind:null,conf:2,conn:null,volt:null,vsrc:'',white:null,lab:null,chip:null,ctl:null,hidden:0,cc:null,ev:[],d:{}};H=[]}
+
+function reset(){S={pins:null,kind:null,unsure:0,conn:null,volt:null,vsrc:'',white:null,lab:null,chip:null,ctl:null,hidden:0,cc:null,len:null,dens:null,ev:[],d:{},own:{}};H=[]}
+function startOver(){
+ reset();
+ try{
+  history.replaceState(null,'',location.href.split('#')[0]);
+  window.scrollTo(0,0);
+ }catch(e){}
+ render(true);
+}
 function ev(t){S.ev.push(t)}
 function setV(v,src){S.volt=v;S.vsrc=src;ev(src)}
 
+/* ---------- what each chip and type means ---------- */
 var CH={
- WS2812B:{n:'WS2812B (often sold as "NeoPixel")',v:'5V',w:'Each LED has its own chip built in, so every single LED can be a different colour. This is the most common pixel strip.',c:['WLED on an ESP32 (easiest for beginners)','Arduino or Raspberry Pi with the FastLED library','Pixel controllers that list WS2812B'],p:'At full white a 60 LED/metre strip uses roughly 18W per metre, so feed power in at both ends on long runs.'},
- SK6812:{n:'SK6812 RGBW',v:'5V',w:'Like a WS2812B, but each LED also has a dedicated white, so whites look clean instead of tinted. Each LED is still individually controlled.',c:['WLED (set the strip to RGBW)','Controllers that list SK6812 or RGBW pixels'],p:'Plain WS2812B settings will give wrong colours. Choose the RGBW option.'},
- WS2811:{n:'WS2811',v:'12V',w:'A small separate chip controls a group of 3 LEDs (12V) or 6 LEDs (24V), so effects look chunkier than a WS2812B. Each group can be its own colour.',c:['WLED on an ESP32 plus a 12V supply (level shifter helps)','Pixel controllers that list WS2811'],p:'Do not plug it into a 5V pixel setup. The data wire is 5V-style but the power must match the strip.'},
- WS2813:{n:'WS2813',v:'5V',w:'Works like a WS2812B, but with a backup data line (BI) so one dead LED does not black out the rest of the strip.',c:['Most WS2812B controllers, including WLED','Arduino or Raspberry Pi with FastLED'],p:'Treat it like a WS2812B for power. Same long-run cautions apply.'},
- WS2815:{n:'WS2815',v:'12V',w:'A 12V pixel strip with a backup data line. 12V draws less current, so longer runs stay brighter and need less power injection.',c:['WLED on an ESP32 plus a 12V supply','Pixel controllers that list WS2815'],p:'Needs 12V. Be sure the controller only sends data, not 5V power, into the strip.'},
- APA102:{n:'APA102 or SK9822 ("DotStar")',v:'5V',w:'Each LED is individually controlled using a data wire and a separate clock wire. It is very fast and smooth, and looks good on camera.',c:['WLED (supports clock + data)','Arduino or Raspberry Pi with FastLED or Adafruit libraries'],p:'Not compatible with 3-pin WS2812B-style controllers. It must list APA102 or SK9822.'}
+ WS2812B:{n:'WS2812B (often sold as "NeoPixel")',v:'5V',w:'Each LED has its own chip built in, so every single LED can be a different colour. This is the most common pixel strip.',
+   c:['WLED on an ESP32 (the easiest start)','Arduino or Raspberry Pi with the FastLED library','Pixel controllers that list WS2812B'],
+   p:'At full white a 60 LED/metre strip uses roughly 18 W per metre, so feed power in at both ends on long runs.'},
+ SK6812:{n:'SK6812 RGBW',v:'5V',w:'Like a WS2812B, but each LED also has a dedicated white LED, so whites look clean instead of tinted. Each LED is still controlled on its own.',
+   c:['WLED (set the strip to RGBW)','Controllers that list SK6812 or RGBW pixels'],
+   p:'Plain WS2812B settings give wrong colours. Choose the RGBW option.'},
+ WS2811:{n:'WS2811',v:'12V',w:'One small chip controls a group of 3 LEDs (12 V) or 6 LEDs (24 V), so effects look chunkier than a WS2812B. Each group can be its own colour.',
+   c:['WLED on an ESP32 plus a {v} supply (a level shifter helps)','Pixel controllers that list WS2811'],
+   p:'Do not plug it into a 5 V pixel setup. The data signal is 5 V style, but the power must match the strip.'},
+ WS2813:{n:'WS2813',v:'5V',w:'Works like a WS2812B, but has a backup data line (BI), so one dead LED does not black out the rest of the strip.',
+   c:['Most WS2812B controllers, including WLED','Arduino or Raspberry Pi with FastLED'],
+   p:'Treat it like a WS2812B for power. The same long-run rules apply.'},
+ WS2815:{n:'WS2815',v:'12V',w:'A 12 V pixel strip with a backup data line. 12 V draws less current, so longer runs stay brighter and need less power injection.',
+   c:['WLED on an ESP32 plus a {v} supply','Pixel controllers that list WS2815'],
+   p:'Needs 12 V. The controller must send data only, not 5 V power, into the strip.'},
+ APA102:{n:'APA102 or SK9822 ("DotStar")',v:'5V',w:'Each LED is controlled on its own with a data wire and a separate clock wire. It is very fast and smooth, and looks good on camera.',
+   c:['WLED (supports clock and data)','Arduino or Raspberry Pi with FastLED or the Adafruit libraries'],
+   p:'It will not work on a 3-wire WS2812B controller. The controller must list APA102 or SK9822.'}
 };
-var TY={
- single:{t:'Single-colour strip',tag:'Standard (not addressable)',w:'Every LED shows the same one colour, such as white, warm white or red. The two connections are plus (+) and minus (\u2212).',c:['Turn it on and off','Dim it with a dimmer','Cut it at the marked lines'],n:['A power supply that matches the voltage','A single-colour dimmer, or just a switch'],x:'Polarity matters: plus to plus, minus to minus.'},
- rgb:{t:'RGB colour strip (4-pin)',tag:'Standard (not addressable)',w:'Has red, green and blue channels plus a shared plus (+) wire. The whole strip shows one colour at a time, but it can be any colour.',c:['Any colour, with fades and flash modes from a remote or app','Cut at marked lines','If colours come out swapped (red shows green), the strip is probably G R B order. Swap the colour wires or change the colour order setting.'],n:['An RGB (4-pin) controller for your voltage','A matching power supply'],x:'Do not plug this into a controller made for "pixel" or "addressable" strips.'},
- rgbw:{t:'RGBW strip (5-pin)',tag:'Standard (not addressable)',w:'Red, green, blue and a separate white LED. The whole strip shows one colour at a time.',c:['Any colour plus a cleaner white','Colour and white at the same time'],n:['An RGBW (5-pin) controller','A matching power supply'],x:'A plain RGB controller cannot drive the white LEDs.'},
- rgbcct:{t:'RGB + CCT strip (6-pin)',tag:'Standard (not addressable)',w:'Red, green, blue, plus separate warm white and cool white LEDs.',c:['Any colour','White from cosy to daylight','Mix colour and white'],n:['An RGBCCT (5-channel) controller','A matching power supply'],x:'RGB, RGBW and dual-white controllers will not fit.'},
- cct:{t:'Dual-white strip (3-pin)',tag:'Standard (not addressable)',w:'Warm white and cool white LEDs sharing a plus (+) wire. No colours, but the white can be adjusted.',c:['Slide between warm and cool white','Dim the brightness'],n:['A dual-white (CCT) controller or dimmer','A matching power supply'],x:'It looks like a 3-pin pixel strip, but a pixel controller will not run it.'}
-};
-var VT={'5V':'5V is low and safe, and is often powered from USB or a phone-style charger.','12V':'12V is the most common for home lighting. Use a 12V DC power supply.','24V':'24V suits long runs. Use a 24V DC supply. A 12V one gives a dim strip.'};
-var CN={usb:'USB-A means 5V. Any USB charger or power bank works, within its amp rating. Many strips draw 2 A or more.',usbc:'USB-C is usually 5V for LED strips, but USB-C chargers can negotiate higher voltages (PD). Use a plain 5V charger, not a fast-charge one, unless you know the strip is rated for it.',barrel:'A DC barrel jack (often 5.5 × 2.1 mm, sometimes 5.5 × 2.5 mm) usually means 12V, but 5V and 24V adapters use the same plug. Always read the adapter label.',jst:'A small plastic plug, usually white or black (often called JST-SM), is only a connector. It does not tell you the voltage. Matching pairs let you extend the strip without soldering.',clip:'A hinged clip connector grips the copper pads. Match the strip width (often 8mm or 10mm) and the pin count when buying more.',box:'There is a box in the line. A chip can live in the box instead of on the strip, so a chip name printed on the strip may not tell the whole story. Check the box label, and any extra chip or board in the line.',bare:'Bare pads mean you will need to solder, or buy clip-on connectors that match your pad count and strip width.'};
 
-function opt(a,b,f,s){return{a:a,b:b,f:f,s:s}}
-function num(a,b,f){return{a:a,b:b,f:f,n:1}}
+var TY={
+ single:{t:'Single-colour strip',tag:'Standard (not addressable)',w:'Every LED shows the same one colour, such as white, warm white or red. The two connections are plus (+) and minus (-).',
+   c:['Turn it on and off','Dim it with a dimmer','Cut it at the marked lines'],
+   n:['A power supply that matches the voltage','A single-colour dimmer, or just a switch'],
+   x:'Polarity matters: plus to plus, minus to minus.'},
+ rgb:{t:'RGB colour strip (4-pin)',tag:'Standard (not addressable)',w:'Has red, green and blue channels plus a shared plus (+) wire. The whole strip shows one colour at a time, but it can be any colour.',
+   c:['Any colour, with fades and flash modes from a remote or app','Cut it at the marked lines','If colours come out swapped (red shows green), the strip is probably G R B order. Swap the colour wires or change the colour order setting.'],
+   n:['An RGB (4-pin) controller for your voltage','A matching power supply'],
+   x:'Do not plug this into a controller made for "pixel" or "addressable" strips.'},
+ rgbw:{t:'RGBW strip (5-pin)',tag:'Standard (not addressable)',w:'Red, green, blue and a separate white LED. The whole strip shows one colour at a time.',
+   c:['Any colour plus a cleaner white','Colour and white at the same time','Cut it at the marked lines'],
+   n:['An RGBW (5-pin) controller','A matching power supply'],
+   x:'A plain RGB controller cannot drive the white LEDs.'},
+ rgbcct:{t:'RGB + CCT strip (6-pin)',tag:'Standard (not addressable)',w:'Red, green, blue, plus separate warm white and cool white LEDs.',
+   c:['Any colour','White from cosy to daylight','Mix colour and white','Cut it at the marked lines'],
+   n:['An RGBCCT (5-channel) controller','A matching power supply'],
+   x:'RGB, RGBW and dual-white controllers will not fit.'},
+ cct:{t:'Dual-white strip (3-pin)',tag:'Standard (not addressable)',w:'Warm white and cool white LEDs that share a plus (+) wire. No colours, but the white can be adjusted.',
+   c:['Slide between warm and cool white','Dim the brightness','Cut it at the marked lines'],
+   n:['A dual-white (CCT) controller or dimmer','A matching power supply'],
+   x:'It looks like a 3-pin pixel strip, but a pixel controller will not run it.'}
+};
+
+var VT={
+ '5V':'5 V is low and safe. It is often powered from USB or a phone-style charger.',
+ '12V':'12 V is the most common for home lighting. Use a 12 V DC power supply.',
+ '24V':'24 V suits long runs. Use a 24 V DC supply. A 12 V one gives a dim strip.'
+};
+
+var CN={
+ usb:'USB-A means 5 V. Any USB charger or power bank works within its amp rating. Many strips draw 2 A or more.',
+ usbc:'USB-C is usually 5 V for LED strips, but USB-C chargers can negotiate higher voltages. Use a plain 5 V charger, not a fast-charge one, unless the strip is rated for it.',
+ barrel:'A DC barrel jack (often 5.5 x 2.1 mm, sometimes 5.5 x 2.5 mm) is usually 12 V, but 5 V and 24 V adapters use the same plug. Always read the adapter label.',
+ jst:'A small plastic plug, usually white or black (often called JST-SM), is only a connector. It does not tell you the voltage. Matching pairs let you extend the strip without soldering.',
+ clip:'A hinged clip connector grips the copper pads. Match the strip width (often 8 mm or 10 mm) and the pin count when you buy more.',
+ box:'There is a box in the line. A chip can live in the box instead of on the strip, so a chip name printed on the strip may not tell the whole story. Check the box label, and any extra board in the line.',
+ bare:'Bare pads mean you must solder, or buy clip-on connectors that match your pad count and strip width.',
+ '?':'You did not know the connector. That is fine. It changes nothing about the strip type, but check the strip end when you buy a controller or a connector.'
+};
+
+/* Affiliate links. Put your tag between the quotes, for example 'mytag-20'. Leave it empty for plain links. Each market can have its own tag. The page picks a market from the browser language, so a visitor in the UK sees amazon.co.uk. */
+var AFF={
+ tag:'',
+ amazon:'www.amazon.com',
+ markets:{
+  GB:{host:'www.amazon.co.uk',tag:''},
+  DE:{host:'www.amazon.de',tag:''},
+  FR:{host:'www.amazon.fr',tag:''},
+  IT:{host:'www.amazon.it',tag:''},
+  ES:{host:'www.amazon.es',tag:''},
+  NL:{host:'www.amazon.nl',tag:''},
+  CA:{host:'www.amazon.ca',tag:''},
+  AU:{host:'www.amazon.com.au',tag:''},
+  SE:{host:'www.amazon.se',tag:''},
+  PL:{host:'www.amazon.pl',tag:''},
+  JP:{host:'www.amazon.co.jp',tag:''}
+ }
+};
+var CALC={cable:1,wire:'',bright:1,tv:55,preset:''},LASTCALC=null;
+var RHO=0.0175;
+var AREA={'10':5.26,'12':3.31,'14':2.08,'16':1.31,'18':0.823,'20':0.518,'22':0.326};
+
+/* Watts per LED at full white. Standard strips first, then pixel chips. */
+var WPL={single:0.2,rgb:0.24,rgbw:0.3,rgbcct:0.35,cct:0.2};
+var CHW={WS2812B:0.3,SK6812:0.4,WS2811:0.24,WS2813:0.3,WS2815:0.3,APA102:0.3};
+
+var FASTLED_CODE=[
+ '#include &lt;FastLED.h&gt;',
+ '',
+ '#define LED_PIN     5',
+ '#define NUM_LEDS    60',
+ '#define LED_TYPE    WS2812B',
+ '#define COLOR_ORDER GRB',
+ '',
+ 'CRGB leds[NUM_LEDS];',
+ '',
+ 'void setup() {',
+ '  FastLED.addLeds&lt;LED_TYPE, LED_PIN, COLOR_ORDER&gt;(leds, NUM_LEDS);',
+ '  FastLED.setBrightness(64);',
+ '  // Do not draw more than 5 V x 2 A from the supply.',
+ '  FastLED.setMaxPowerInVoltsAndMilliamps(5, 2000);',
+ '}',
+ '',
+ 'void loop() {',
+ '  fill_rainbow(leds, NUM_LEDS, 0, 7);',
+ '  FastLED.show();',
+ '  delay(30);',
+ '}'
+].join('\n');
+
+/* ---------- questions ---------- */
+function opt(a,b,f,s){return{a:a,b:b||'',f:f,s:s}}
+function num(a,b,f){return{a:a,b:b||'',f:f,n:1}}
+
 var Q=[
-{id:'pins',when:function(){return S.pins==null},t:'How many metal pads or wires are at the end?',h:'Look at the cut end of the strip, or count the wires or slots in the plug. If the pads are sealed in a case or you cannot see them, choose Not sure.',o:[2,3,4,5,6].map(function(n){return num(n,'pads',function(){S.pins=n;ev(n+' pads or wires')})}).concat([num('?','Not sure',function(){S.pins=-1})])},
-{id:'wires',when:function(){return S.pins==-1},t:'How many wires come out of the strip or case?',h:'Count the wires in the cable, or the pins in the plug. We will mark the result as less certain because the pads could not be checked directly.',o:[2,3,4,5,6].map(function(n){return num(n,'wires',function(){S.pins=n;S.hidden=1;ev(n+' wires seen, pads hidden in a case')})}).concat([num('?','Cannot tell',function(){S.pins=0})])},
-{id:'kind',pads:1,when:function(){return S.pins==3||S.pins==4},t:'Which of these fits your strip best?',h:'Check the strip itself. Do not judge only by your current controller: pixel strips are often sold with basic controllers or locked apps that only show one colour or preset effects. Arrows and markings are better clues.',o:[
- opt('Small arrows are printed between the LEDs','The arrows point along the strip',function(){S.kind='pix';ev('Arrows on the strip')}),
- opt('It can show different colours in different places','Rainbows or colours that chase along it, or it was sold as "pixel" or "dream colour"',function(){S.kind='pix';ev('Different colours at once')}),
- opt('Only warm white and cool white','Two kinds of LED alternate, one yellowish, one bluish',function(){S.kind='cct';ev('Warm and cool white only')},function(){return S.pins==3}),
- opt('The whole strip is one colour at a time','No arrows and no effects. Pads read like V+ R G B or V+ G R B',function(){S.kind='rgb';ev('Whole strip one colour')},function(){return S.pins==4}),
- opt("I'm not sure","We'll make a best guess",function(){S.kind=S.pins==3?'pix':'rgb';S.conf=1;ev('Could not tell pixel from standard')})]},
-{id:'conn',when:function(){return S.pins>0},t:'What is at the end of the strip?',h:'Whatever the strip plugs into or comes with. Pick the closest.',o:[
- opt('USB-A plug','The classic flat rectangular USB plug',function(){S.conn='usb';setV('5V','USB-A plug, so 5V')}),opt('USB-C plug','The small oval, reversible plug',function(){S.conn='usbc';setV('5V','USB-C plug, so most likely 5V')}),
- opt('DC barrel jack','Round plug, commonly 5.5 × 2.1 mm, from a wall adapter',function(){S.conn='barrel';ev('DC barrel jack')}),opt('AC mains plug','The strip itself plugs straight into a wall socket',function(){S.conn='ac';setV('AC','AC mains plug')}),
- opt('JST-SM style plug','Small plastic plug, usually white or black, 2 to 4 pins',function(){S.conn='jst';ev('JST-SM style plug')}),
- opt('Solderless clip connector','Hinged clip over the copper pads, 8 mm or 10 mm wide',function(){S.conn='clip';ev('Clip connector')}),
- opt('A small box in the line','Controller, remote receiver or driver',function(){S.conn='box';ev('Box in the line')}),
- opt('Bare pads or loose wires','No plug at all',function(){S.conn='bare';ev('No plug')})]},
-{id:'adapter',when:function(){return(S.conn=='barrel'||S.conn=='box')&&!S.volt},t:'What does the power adapter label say?',h:'Find the small print saying Output, then the number followed by V (or "DC"). If there is a box with its own plug, check its label too.',o:[
- num('5V','',function(){setV('5V','Adapter label says 5V')}),num('12V','',function(){setV('12V','Adapter label says 12V')}),num('24V','',function(){setV('24V','Adapter label says 24V')}),num('?',"Can't read",function(){})]},
-{id:'print',when:function(){return S.pins>0&&!S.volt},t:'Is a voltage printed on the strip or its label?',h:'Look along the strip edge, on the reel or sticker, or on the box. It reads like DC12V or 5V.',o:[num('5V','',function(){setV('5V','Voltage printed on the strip: 5V')}),num('12V','',function(){setV('12V','Voltage printed on the strip: 12V')}),num('24V','',function(){setV('24V','Voltage printed on the strip: 24V')}),num('None','Not found',function(){})]},
-{id:'cut',when:function(){return S.pins>0&&!S.volt},t:'How many LEDs are between the cut marks?',h:'Find the cut line (often a scissors symbol or a row of copper dots). Count the LEDs from one cut line to the next. This is a good hint for 5050-size LEDs, not a guarantee.',o:[
- num('1','LED',function(){setV('5V','Cut marks every 1 LED, which hints at 5V')}),num('3','LEDs',function(){setV('12V','Cut marks every 3 LEDs, which hints at 12V')}),num('6','LEDs',function(){setV('24V','Cut marks every 6 LEDs, which hints at 24V')}),num('?','Other / not sure',function(){})]},
-{id:'ctl',when:function(){return S.pins>0},t:'How do you control it today?',h:'This tells us what you already have, and whether a locked controller could be hiding features.',o:[opt('Small IR remote','24 or 44 key remote',function(){S.ctl='ir';ev('Controlled with an IR remote')}),opt('Phone app over Bluetooth','',function(){S.ctl='ble';ev('Controlled with a Bluetooth app')}),opt('Phone app over Wi-Fi','Such as Smart Life, Tuya or Govee',function(){S.ctl='wifi';ev('Controlled with a Wi-Fi app')}),opt('A switch only','Just on and off',function(){S.ctl='switch'}),opt('Nothing yet','Bare strip',function(){S.ctl='none'})]},
-{id:'white',when:function(){return S.kind=='pix'&&S.pins==3&&S.volt!='12V'&&S.volt!='24V'},t:'Does it say RGBW, or mention a white LED?',h:'Check the strip, the box or the listing. Look for RGBW, "warm white", "natural white" or "RGBWW".',o:[
- opt('Yes','Extra white mentioned',function(){S.white='y';ev('RGBW mentioned')}),opt('No or not sure','Treated as colour-only',function(){S.white='n'})]},
-{id:'lab',pads:1,when:function(){return S.kind=='pix'&&S.pins==4},t:'Which letters are printed next to the pads?',h:'Tiny text on the strip near the end. Pick the closest match.',o:[
- opt('DI and BI','Two data connections, like 5V DI BI GND',function(){S.lab='bi';ev('Labels DI + BI')}),opt('DI and CI (or CLK, SCK, C)','A data and a clock connection',function(){S.lab='ci';ev('Labels data + clock')}),opt("I can't read them",'We will use voltage to decide',function(){S.lab=''})]},
-{id:'chip',when:function(){return S.kind=='pix'},t:'Do you know the chip name?',h:'Optional. It might be on the strip, the box, the listing, or a small circuit board in the line. If not, choose "No idea" and we will work it out from your answers.',o:[
- opt('WS2812B','',function(){S.chip='WS2812B'},function(){return S.pins==3}),opt('SK6812','',function(){S.chip='SK6812'},function(){return S.pins==3}),opt('WS2811','',function(){S.chip='WS2811'},function(){return S.pins==3}),
- opt('WS2813','',function(){S.chip='WS2813'},function(){return S.pins==4}),opt('WS2815','',function(){S.chip='WS2815'},function(){return S.pins==4}),opt('APA102 or SK9822','',function(){S.chip='APA102'},function(){return S.pins==4}),
- opt('No idea','Work it out for me',function(){})]},
-{id:'cc',when:function(){return S.pins>2&&S.kind!='pix'},t:'Which label is on the shared pad?',h:'Standard strips have one shared connection that every colour uses. It is almost always plus, shown as + or V+ or the voltage such as 12V. A few are shared minus.',o:[opt('Plus: +, V+, 12V, 24V or 5V','The most common. Often written V+ R G B or V+ G R B',function(){S.cc='a';ev('Shared plus (common anode)')}),opt('Minus: -, V-, GND or COM','Uncommon. Often written GND R G B or - R G B',function(){S.cc='k';ev('Shared minus (common cathode)')}),opt('Not sure','We will assume plus',function(){S.cc='?'})]}
+{id:'pins',when:function(){return S.pins==null},fig:pinsFig,t:'How many metal pads or wires are at the end?',h:'Look at the cut end of the strip, or count the wires in the plug. If the pads are sealed in a case and you cannot see them, choose Not sure.',
+ o:[2,3,4,5,6].map(function(n){return num(n,'pads',function(){S.pins=n;ev(n+' pads or wires')})}).concat([num('?','Not sure',function(){S.pins=-1})])},
+
+{id:'wires',when:function(){return S.pins==-1},t:'How many wires come out of the strip or the case?',h:'Count the wires in the cable, or the pins in the plug. The result will be marked as less certain, because the pads could not be checked directly.',
+ o:[2,3,4,5,6].map(function(n){return num(n,'wires',function(){S.pins=n;S.hidden=1;ev(n+' wires seen, pads hidden in a case')})}).concat([num('?','Cannot tell',function(){S.pins=0})])},
+
+{id:'kind',when:function(){return (S.pins==3||S.pins==4)&&!S.kind},t:'Which of these fits your strip best?',pads:1,h:'Check the strip itself. Do not judge only by your current controller: pixel strips are often sold with basic controllers or locked apps that show one colour or preset effects. Arrows and markings are better clues.',
+ o:[opt('Small arrows are printed between the LEDs','The arrows point along the strip',function(){S.kind='pix';ev('Arrows on the strip')}),
+    opt('It can show different colours in different places','Rainbows or colours that chase along it, or it was sold as "pixel" or "dream colour"',function(){S.kind='pix';ev('Different colours at once')}),
+    opt('Only warm white and cool white','Two kinds of LED alternate, one yellowish, one bluish',function(){S.kind='cct';ev('Warm and cool white only')},function(){return S.pins==3}),
+    opt('The whole strip is one colour at a time','No arrows and no effects. Pads read like V+ R G B or V+ G R B',function(){S.kind='rgb';ev('Whole strip one colour')},function(){return S.pins==4}),
+    opt('I am not sure','We will make a best guess, then check it',function(){S.kind=S.pins==3?'pix':'rgb';S.unsure=1;ev('You were not sure about the type')})]},
+
+{id:'ic',when:function(){return S.unsure==1&&S.kind},t:'Look again: is there a small black chip beside each LED?',pads:1,h:'Hold the strip in good light. A pixel strip has a tiny dark rectangle beside every LED. You may need to look through the clear coating. A standard strip has only the LEDs and the copper track.',
+ o:[opt('Yes, a small dark chip beside each LED','That is what makes each LED separate',function(){S.kind='pix';S.unsure=0;ev('A chip beside each LED, so it is a pixel strip')}),
+    opt('No, only LEDs and copper track','No chip anywhere along the strip',function(){S.kind=S.pins==3?'cct':'rgb';S.unsure=0;ev('No chip beside the LEDs, so it is a standard strip')}),
+    opt('I still cannot tell','We will give a best guess and mark it as uncertain',function(){ev('Could not check for a chip')})]},
+
+{id:'conn',when:function(){return S.pins>0&&!S.conn},t:'What is at the end of the strip?',h:'Whatever the strip plugs into or comes with. Pick the closest.',
+ o:[opt('USB-A plug','The classic flat rectangular USB plug',function(){S.conn='usb';setV('5V','USB-A plug, so 5 V')}),
+    opt('USB-C plug','The small oval, reversible plug',function(){S.conn='usbc';setV('5V','USB-C plug, so most likely 5 V')}),
+    opt('DC barrel jack','Round plug, commonly 5.5 x 2.1 mm, from a wall adapter',function(){S.conn='barrel';ev('DC barrel jack')}),
+    opt('AC mains plug','The strip itself plugs straight into a wall socket',function(){S.conn='ac';setV('AC','AC mains plug')}),
+    opt('JST-SM style plug','Small plastic plug, usually white or black, 2 to 4 pins',function(){S.conn='jst';ev('JST-SM style plug')}),
+    opt('Solderless clip connector','Hinged clip over the copper pads, 8 mm or 10 mm wide',function(){S.conn='clip';ev('Clip connector')}),
+    opt('A small box in the line','Controller, remote receiver or driver',function(){S.conn='box';ev('Box in the line')}),
+    opt('Bare pads or loose wires','No plug at all',function(){S.conn='bare';ev('No plug')}),
+    opt('Not sure','We will ask about the voltage another way',function(){S.conn='?';ev('Connector not known')})]},
+
+{id:'adapter',when:function(){return (S.conn=='barrel'||S.conn=='box')&&!S.volt},t:'What does the power adapter label say?',h:'Find the small print that says Output, then the number before V (or DC). If there is a box with its own plug, check its label too.',
+ o:[num('5V','',function(){setV('5V','Adapter label says 5 V')}),
+    num('12V','',function(){setV('12V','Adapter label says 12 V')}),
+    num('24V','',function(){setV('24V','Adapter label says 24 V')}),
+    num('?','Cannot read it',function(){ev('Adapter label could not be read')})]},
+
+{id:'print',when:function(){return S.pins>0&&!S.volt},t:'Is a voltage printed on the strip or its label?',h:'Look along the strip edge, on the reel or sticker, or on the box. It reads like DC12V or 5V.',
+ o:[num('5V','',function(){setV('5V','Voltage printed on the strip: 5 V')}),
+    num('12V','',function(){setV('12V','Voltage printed on the strip: 12 V')}),
+    num('24V','',function(){setV('24V','Voltage printed on the strip: 24 V')}),
+    num('None','Not found',function(){ev('No voltage print found')})]},
+
+{id:'cut',when:function(){return S.pins>0&&!S.volt},fig:cutFig,t:'How many LEDs sit between the cut marks?',h:'Find the cut line (often a scissors symbol or a row of copper dots). Count the LEDs from one cut line to the next. This is a good hint, not a guarantee.',
+ o:[num('1','LED',function(){setV('5V','Cut marks every 1 LED, which hints at 5 V')}),
+    num('3','LEDs',function(){setV('12V','Cut marks every 3 LEDs, which hints at 12 V')}),
+    num('6','LEDs',function(){setV('24V','Cut marks every 6 LEDs, which hints at 24 V')}),
+    num('?','Other or not sure',function(){ev('Cut marks did not help')})]},
+
+{id:'ctl',when:function(){return S.pins>0&&!S.ctl},t:'How do you control it today?',h:'This tells us what you already have, and whether a locked controller could be hiding features.',
+ o:[opt('Small IR remote','24 or 44 key remote',function(){S.ctl='ir';ev('Controlled with an IR remote')}),
+    opt('Phone app over Bluetooth','',function(){S.ctl='ble';ev('Controlled with a Bluetooth app')}),
+    opt('Phone app over Wi-Fi','Such as Smart Life, Tuya or Govee',function(){S.ctl='wifi';ev('Controlled with a Wi-Fi app')}),
+    opt('A switch only','Just on and off',function(){S.ctl='switch';ev('Only a switch')}),
+    opt('Nothing yet','Bare strip',function(){S.ctl='none';ev('No controller yet')}),
+    opt('Not sure','Strip is installed or the controller is hidden',function(){S.ctl='?'})]},
+
+{id:'white',when:function(){return S.kind=='pix'&&S.pins==3&&S.volt!='12V'&&S.volt!='24V'&&S.white==null},pads:1,t:'How does the white work?',h:'Look at one LED in good light. It may have one white chip of its own, two white chips (warm and cool), or no white chip at all. The box or listing may say RGBW, RGBWW or RGBCCT.',
+ o:[opt('One white chip beside the three colour chips','A dedicated white LED. Often sold as RGBW',function(){S.white='y';ev('One dedicated white chip')}),
+    opt('Two white chips, one warmer than the other','Warm white and cool white in the same LED. Often sold as RGBWW or RGBCCT',function(){S.white='ww';ev('Warm and cool white chips')}),
+    opt('No white chip, only red, green and blue','White is mixed from the three colours',function(){S.white='n';ev('No white chip, so white is mixed')}),
+    opt('Not sure','We will treat it as colour only',function(){S.white='';ev('White type not known')})]},
+
+{id:'lab',when:function(){return S.kind=='pix'&&S.pins==4&&S.lab==null},t:'Which letters are printed next to the pads?',pads:1,h:'Tiny text on the strip near the end. Pick the closest match.',
+ o:[opt('DI and BI','Two data connections, like 5V DI BI GND',function(){S.lab='bi';ev('Labels DI + BI')}),
+    opt('DI and CI (or CLK, SCK, C)','A data and a clock connection',function(){S.lab='ci';ev('Labels data + clock')}),
+    opt('I cannot read them','Voltage and pad count will decide',function(){S.lab='';ev('Pad labels could not be read')})]},
+
+{id:'chip',when:function(){return S.kind=='pix'&&!S.chip},t:'Do you know the chip name?',h:'Optional. It might be on the strip, the box, the listing, or a small board in the line. If not, choose "No idea" and we will work it out from your answers.',
+ o:[opt('WS2812B','5 V, one chip per LED',function(){S.chip='WS2812B';ev('Chip name WS2812B')},function(){return S.pins==3}),
+    opt('SK6812','5 V, one chip per LED, RGBW',function(){S.chip='SK6812';ev('Chip name SK6812')},function(){return S.pins==3}),
+    opt('WS2811','12 V or 24 V, one chip per group',function(){S.chip='WS2811';ev('Chip name WS2811')},function(){return S.pins==3}),
+    opt('WS2813','5 V, backup data line',function(){S.chip='WS2813';ev('Chip name WS2813')},function(){return S.pins==4}),
+    opt('WS2815','12 V, backup data line',function(){S.chip='WS2815';ev('Chip name WS2815')},function(){return S.pins==4}),
+    opt('APA102 or SK9822','Clock and data (DotStar)',function(){S.chip='APA102';ev('Chip name APA102 or SK9822')},function(){return S.pins==4}),
+    opt('No idea','Work it out for me',function(){ev('Chip name not known')})]},
+
+{id:'cc',when:function(){return S.pins>2&&S.kind!='pix'&&!S.cc},t:'Which label is on the shared pad?',h:'Standard strips have one shared connection that every colour uses. It is almost always plus, shown as + or V+ or the voltage such as 12V. A few are shared minus.',
+ o:[opt('Plus: +, V+, 12V, 24V or 5V','The most common. Often written V+ R G B or V+ G R B',function(){S.cc='a';ev('Shared plus (common anode)')}),
+    opt('Minus: -, V-, GND or COM','Uncommon. Often written GND R G B or - R G B',function(){S.cc='k';ev('Shared minus (common cathode)')}),
+    opt('Not sure','We will assume plus',function(){S.cc='?';ev('Shared pad not known')})]},
+
 ];
 
-function pads(n){var w=n*44+16,o='<svg class="pads" viewBox="0 0 '+w+' 70" width="'+Math.min(w,300)+'" role="img" aria-label="'+n+' pads"><rect x="2" y="8" width="'+(w-4)+'" height="54" rx="10" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>';
- for(var i=0;i<n;i++)o+='<rect x="'+(14+i*44)+'" y="20" width="30" height="30" rx="5" fill="'+COLS[i%4]+'"/>';return o+'</svg>'}
-function dots(on){$('strip').innerHTML=[0,1,2,3,4,5,6,7].map(function(i){return'<i class="'+(i<on?'on':'')+'" style="--c:'+COLS[i%4]+'"></i>'}).join('')}
-function render(){
- var q=Q.filter(function(q){return !S.d[q.id]&&q.when()})[0],c=$('card');
- if(!q||S.volt=='AC')return result();
- dots(Object.keys(S.d).length+1);
- var os=q.o.filter(function(o){return !o.s||o.s()}),big=os.every(function(o){return o.n}),h='<h2>'+q.t+'</h2><p class="help">'+q.h+'</p>';
- if(q.pads)h+=pads(S.pins);
- h+='<div class="opts'+(big?' grid':'')+'">'+os.map(function(o,i){return'<button class="opt'+(o.n?' n':'')+'" data-i="'+i+'">'+o.a+(o.b?'<small>'+o.b+'</small>':'')+'</button>'}).join('')+'</div>';
- if(H.length)h+='<div class="row"><button class="link" id="back">Back</button></div>';
- c.innerHTML=h;
- c.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){H.push(JSON.stringify(S));S.d[q.id]=1;os[+b.dataset.i].f();render()}});
- var bk=$('back');if(bk)bk.onclick=function(){S=JSON.parse(H.pop());render()};
+/* ---------- small view helpers ---------- */
+function pads(n){
+ var w=n*46+20,o='<svg class="pads" viewBox="0 0 '+w+' 70" width="'+Math.min(w,320)+'" role="img" aria-label="A strip end with '+n+' pads in a row">';
+ o+='<rect x="3" y="8" width="'+(w-6)+'" height="48" rx="10" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>';
+ for(var i=0;i<n;i++){
+  var x=14+i*46;
+  o+='<rect x="'+x+'" y="16" width="34" height="32" rx="6" fill="'+COLS[i%4]+'"/>';
+  o+='<text x="'+(x+17)+'" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Figtree,sans-serif">'+(i+1)+'</text>';
+ }
+ return o+'</svg>';
 }
-function list(a){return '<ul>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
-function result(){
- var c=$('card'),p=S.pins,k=S.kind||{2:'single',5:'rgbw',6:'rgbcct'}[p],v=S.volt,vs=S.vsrc,T,name,tag,what,can,need,warn,alt='',conf;
- dots(8);if(S.volt=='AC')return mains();
- if(!p){c.innerHTML='<h2>Let\u2019s find the pads first</h2><p class="help">Look at the very end of the strip, or at the plug. Count the metal pads (or the wires going into the plug). Strips usually have 2, 3, 4, 5 or 6.</p><div class="row"><button class="cta" id="again">Try again</button></div>';$('again').onclick=function(){reset();render()};return}
- var unc=(!v?1:0)+(S.conf==1?1:0)+(k=='pix'&&p==4&&!S.lab&&!S.chip?1:0);
+function dots(n){
+ var out='',i;
+ for(i=0;i<9;i++)out+='<i class="'+(i<n?'on':'')+'" style="--c:'+COLS[i%4]+'"></i>';
+ $('strip').innerHTML=out;
+ var st=$('step');
+ if(st)st.textContent=(n>=9?'Result':'Step '+n);
+}
+function focusHead(c){
+ var t=c.querySelector?c.querySelector('h2'):null;
+ if(t&&t.focus)t.focus();
+}
+
+/* ---------- question screen ---------- */
+function render(focus){
+ var q=null,i;
+ for(i=0;i<Q.length;i++){
+  if(!S.d[Q[i].id]&&Q[i].when()){q=Q[i];break}
+ }
+ if(!q||S.volt=='AC'){return result(focus)}
+
+ var os=q.o.filter(function(o){return !o.s||o.s()});
+ if(!os.length){S.d[q.id]=1;return render(focus)}
+
+ dots(Math.min(9,Object.keys(S.d).length+1));
+ var allBig=os.every(function(o){return o.n});
+ var h='<h2 tabindex="-1">'+q.t+'</h2><p class="help">'+q.h+'</p>';
+ if(q.fig)h+=q.fig();
+ if(q.pads&&S.pins>0)h+=pads(S.pins);
+ h+='<div class="opts'+(allBig?' grid':'')+'">'+os.map(function(o,k){
+   var txt=o.n&&isNaN(parseFloat(o.a));
+   return '<button class="opt'+(o.n?' n':'')+(txt?' txt':'')+'" data-i="'+k+'" type="button">'+o.a+(o.b?'<small>'+o.b+'</small>':'')+'</button>';
+ }).join('')+'</div>';
+ if(H.length)h+='<div class="row"><button class="link" id="back" type="button">Back</button></div>';
+
+ var c=$('card');
+ c.innerHTML=h;
+
+ c.querySelectorAll('[data-i]').forEach(function(b){
+  b.onclick=function(){
+   H.push(JSON.stringify(S));
+   S.d[q.id]=1;
+   os[+b.dataset.i].f();
+   render(true);
+  };
+ });
+ var bk=$('back');
+ if(bk)bk.onclick=function(){if(H.length){S=JSON.parse(H.pop());render(true)}};
+ if(focus)focusHead(c);
+}
+
+/* ---------- result ---------- */
+function result(focus){
+ var c=$('card');
+ dots(9);
+
+ if(S.volt=='AC')return mains(focus);
+
+ var p=S.pins;
+ if(!p){
+  c.innerHTML='<h2 tabindex="-1">Let us find the pads first</h2><p class="help">Look at the very end of the strip, or at the plug. Count the metal pads, or the wires that go into the plug. Strips usually have 2, 3, 4, 5 or 6.</p>'+
+   '<div class="warn"><b>Tip</b>The pads are the bare copper or silver areas. A cut mark and a pad are not the same thing. If the end is sealed, count the wires in the cable instead.</div>'+
+   '<div class="row end"><button class="ghost" id="again" type="button">Start over</button><button class="cta" id="copy" type="button">Copy summary</button></div>';
+  var ag=$('again');if(ag)ag.onclick=startOver;
+  var cp=$('copy');if(cp)cp.onclick=function(){copyText('I could not count the pads on my LED strip.',cp)};
+  if(focus)focusHead(c);
+  return;
+ }
+
+ var k=S.kind||({2:'single',3:'pix',4:'rgb',5:'rgbw',6:'rgbcct'}[p]);
+ if(k!='pix'&&!TY[k])k='single';
+ var alt='',ch='',name='',tag='',what='',can=[],need=[],warn='';
+
  if(k=='pix'){
-  var ch=S.chip;
+  ch=S.chip||'';
   if(!ch){
-   if(p==3)ch=S.white=='y'?'SK6812':(v=='12V'||v=='24V')?'WS2811':'WS2812B';
-   else if(S.lab=='ci')ch='APA102';
-   else if(S.lab=='bi')ch=v=='5V'?'WS2813':'WS2815';
-   else{ch=v=='12V'?'WS2815':'WS2813';alt='It could also be '+(v=='12V'?'another 12V pixel type':'an APA102 (data + clock) or a 12V WS2815')+'. Reading the letters next to the pads will settle it.'}
-   if(p==3&&!v)alt='If your strip turns out to be 12V, it is a WS2811 instead.';
+   if(p==3){
+    if(S.white=='y'||S.white=='ww')ch='SK6812';
+    else if(S.volt=='12V'||S.volt=='24V')ch='WS2811';
+    else ch='WS2812B';
+   }else{
+    if(S.lab=='ci')ch='APA102';
+    else if(S.lab=='bi')ch=(S.volt=='12V'||S.volt=='24V')?'WS2815':'WS2813';
+    else ch=(S.volt=='12V')?'WS2815':'WS2813';
+    if(!S.lab)alt='This strip has four pads, so it is not a plain WS2812B. It could also be '+
+      (S.volt=='12V'?'another 12 V pixel type':'an APA102 (data and clock) or a 12 V WS2815')+
+      '. Reading the letters next to the pads will settle it.';
+   }
+   if(p==3&&!S.volt)alt='If your strip turns out to be 12 V, it is a WS2811 instead.';
   }
-  T=CH[ch];name=T.n;tag='Addressable (pixel)';what=T.w;can=['Rainbows, chases, twinkles and other animations','Different colours in different spots at once'].concat(ch=='WS2811'?[]:['Every LED controlled separately']);
-  need=T.c.map(function(x){return'Works with: '+x});need.push('A power supply that matches the voltage');warn=T.p;
-  if(!v){v=T.v;vs='Typical for this chip. Confirm before powering'}
-  if(ch=='WS2811'&&v=='24V')what=what.replace('3 LEDs (12V) or ','').replace('6 LEDs (24V)','6 LEDs (24V)');
-  conf=S.chip?3:unc?1:2;
- }else{T=TY[k];name=T.t;tag=T.tag;what=T.w;can=T.c;need=T.n;warn=T.x;conf=unc?1:2}
- var sc=score();conf=sc>=88?3:sc>=68?2:1;var cl=['','Best guess','Very likely','Confirmed'][conf],h='<h2>'+name+'</h2><div class="tags"><span class="c'+conf+'">'+cl+'</span><span>'+p+' pads</span><span>'+tag+'</span><span>'+(v||'Voltage unknown')+'</span></div>'+meter(sc,conf);
- h+='<h3>What you have</h3><p>'+what+'</p>'+(alt?'<p><b>Note:</b> '+alt+'</p>':'');
- h+='<h3>What you can do</h3>'+list(can)+'<h3>What you\u2019ll need</h3>'+list(need);
- h+='<h3>Voltage</h3><p>'+(v?(VT[v]||'')+(vs?' ('+vs+')':''):'We could not work out the voltage. Check the adapter label, a sticker on the strip or reel, or the original listing before powering it. A wrong voltage can burn out the strip.')+'</p>';
- if(S.conn)h+='<h3>About your connector</h3><p>'+CN[S.conn]+'</p>';
- if(warn)h+='<div class="warn"><b>Heads up:</b> '+warn+'</div>';
- if(S.ev.length)h+='<h3>How we worked it out</h3>'+list(S.ev);
- h+=more(k,v,p,typeof ch=='undefined'?'':ch,conf);if(conf<3&&k=='pix')h+='<div class="warn">Chip names are not always printed on the strip, or the chip may be in a separate unit. If you find one later, start over and pick it to get an exact match.</div>';
- h+='<div class="row"><button class="ghost" id="again">Start over</button><button class="cta" id="copy">Copy summary</button></div>';
+  var T=CH[ch]||CH.WS2812B;
+  name=T.n;tag='Addressable (pixel)';what=T.w;can=['Rainbows, chases, twinkles and other animations','Different colours in different spots at once'].concat(ch=='WS2811'?[]:['Every LED controlled on its own']);
+  need=T.c.map(function(x){return 'Works with: '+x});
+  warn=T.p;
+ }else{
+  var T2=TY[k];
+  name=T2.t;tag=T2.tag;what=T2.w;can=T2.c;need=T2.n;warn=T2.x;
+ }
+
+ var v=S.volt,vs=S.vsrc,vGuessed=0;
+ if(!v&&k=='pix'){v=CH[ch]?CH[ch].v:null;vGuessed=1}
+
+ var sc=score(),conf=sc>=88?3:sc>=68?2:1;
+ var cl=['','Best guess','Very likely','Confirmed'][conf];
+
+ if(k=='pix'){
+  need=need.map(function(x){return x.replace(/\{v\}/g,v||'matching')});
+  if(S.white=='ww')need.push('Software with two white channels, such as WLED set to RGBWW');
+ }
+
+ var h=sec('result','<h2 tabindex="-1">'+name+'</h2>'+
+   '<div class="tags"><span class="c'+conf+'">'+cl+'</span><span>'+p+' pads</span><span>'+tag+'</span></div>'+
+   '<div class="facts">'+fact('Pads',p+(p==1?'':' pads'))+fact('Voltage',v?(v+(vGuessed?' (typical)':'')+(vs&&!vGuessed?' - checked':'')):'Unknown')+fact('Control',ctlLabel())+'</div>'+
+   meter(sc,conf));
+
+ var have='<h3>What you have</h3><p>'+what+'</p>';
+ if(k=='pix'&&S.white=='ww')have+='<p><b>Warm and cool white:</b> Set the strip type to RGBW with two white channels. A plain RGBW controller can only use one of the two whites.</p>';
+ if(k=='pix'&&S.white=='n')have+='<p><b>Mixed white:</b> White comes from red, green and blue, so it can look a little tinted and it is dimmer than a dedicated white LED.</p>';
+ if(alt)have+='<p><b>Note:</b> '+alt+'</p>';
+ h+=sec('have',have);
+ h+=sec('can','<h3>What you can do</h3>'+list(can));
+ h+=sec('need','<h3>What you will need</h3>'+list(need));
+
+ var vb='<h3>Voltage</h3>';
+ if(S.volt){
+  vb+='<p>'+VT[S.volt]+(vs?' <b>Why:</b> '+vs+'.':'')+'</p>';
+ }else if(v){
+  vb+='<p><b>Likely '+v+'.</b> This is typical for this chip, but you did not confirm it. '+VT[v]+' Check it before you power the strip.</p>'+checkPanel();
+ }else{
+  vb+='<p>We could not work out the voltage. Check the adapter label, a sticker on the strip or reel, or the original listing before you power it. A wrong voltage can burn out the strip.</p>'+checkPanel();
+ }
+ h+=sec('voltage',vb);
+
+ if(S.conn&&CN[S.conn])h+=sec('conn','<h3>About your connector</h3><p>'+CN[S.conn]+'</p>');
+ if(warn)h+=sec('warn','<div class="warn"><b>Heads up</b>'+warn+'</div>');
+
+ var con=conflict(ch,k);
+ if(con)h+=sec('conflict','<div class="warn"><b>Your answers do not agree</b>'+con+'</div>');
+
+ if(S.ev.length)h+=sec('worked','<h3>How we worked it out</h3>'+list(S.ev));
+ h+=more(k,v,p,ch,conf);
+ var iv=inv(k);
+ if(iv)h+=sec('inv',iv);
+ h+=calcBlock(k,v)+diagBlock();
+ h+=sec('tiers',tiers(k,v,p,ch));
+ h+=guides(k,v,p,ch);
+
+ h+='<p class="fine noprint"><b>Print:</b> tick a box beside a heading to print that section. <button class="link" type="button" data-pset="all">Everything</button> <button class="link" type="button" data-pset="short">Short plan</button> <button class="link" type="button" data-pset="check">Checklist only</button></p>';
+ h+='<div class="row end">'+
+   (H.length?'<button class="link" id="back" type="button">Back</button>':'')+
+   '<button class="ghost" id="print" type="button">Print</button>'+
+   '<button class="ghost" id="again" type="button">Start over</button>'+
+   '<button class="cta" id="copy" type="button">Copy summary</button></div>';
+
  c.innerHTML=h;
- $('again').onclick=function(){reset();render()};
- $('copy').onclick=function(){var b=$('copy'),t='My LED strip: '+name+' ('+cl+'), '+p+' pads, '+(v||'voltage unknown')+'. '+what;
-  try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'})}catch(e){b.textContent='Copy not available'}};
+
+ bindCalc(k,ch,v);
+ c.querySelectorAll('[data-copy]').forEach(function(b){
+  b.onclick=function(){var src=$(b.dataset.copy);copyText(src?src.textContent:'',b)};
+ });
+ var pr=$('print');if(pr)pr.onclick=function(){openForPrint();try{window.print()}catch(e){}};
+ var lb=$('copylink');if(lb)lb.onclick=function(){
+  var u=shareURL();
+  try{if(typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',u)}catch(e){}
+  copyText(u,lb);
+ };
+ var pb=$('copyplan');if(pb)pb.onclick=function(){copyText(planText(name,cl,p,v,sc),pb)};
+ c.querySelectorAll('[data-own]').forEach(function(b){
+  b.onchange=function(){
+   S.own[b.dataset.own]=b.checked?1:0;
+   var d=shopItems(k),box=$('shop-list'),sum=$('shop-sum');
+   if(box)box.innerHTML=d.html;
+   if(sum)sum.textContent=d.buy+' to buy';
+  };
+ });
+ var cf=$('copyfull');if(cf)cf.onclick=function(){copyText(shopText(k,true),cf,shopHTML(k))};
+ var cb=$('copybuy');if(cb)cb.onclick=function(){copyText(shopText(k,false),cb)};
+ c.querySelectorAll('[data-psec]').forEach(function(b){
+  b.onchange=function(){PRINT[b.dataset.psec]=b.checked?1:0;savePrint();refreshPrint();syncURL()};
+ });
+ c.querySelectorAll('[data-pset]').forEach(function(b){
+  b.onclick=function(){setPrint(b.dataset.pset)};
+ });
+ refreshPrint();
+
+ var summary='My LED strip: '+name+' ('+cl+', '+sc+'%), '+p+' pads, '+(v?v:'voltage unknown')+'. '+what;
+ var ag=$('again');if(ag)ag.onclick=startOver;
+ var bk=$('back');if(bk)bk.onclick=function(){if(H.length){S=JSON.parse(H.pop());render(true)}};
+ var cp=$('copy');if(cp)cp.onclick=function(){copyText(summary,cp)};
+ c.querySelectorAll('[data-v]').forEach(function(b){
+  b.onclick=function(){setV(b.dataset.v,'You checked the strip or the adapter');render(true)};
+ });
+ if(focus)focusHead(c);
 }
-function score(){var s=55;if(S.conf!=1)s+=10;if(S.volt)s+=/label|Printed/.test(S.vsrc)?20:10;if(S.chip)s+=20;if(S.hidden)s-=15;if(S.kind=='pix'&&S.pins==4&&S.lab===''&&!S.chip)s-=8;return Math.max(15,Math.min(97,s))}
-function meter(sc,conf){var col=conf==3?'#2fd37a':conf==2?'#0a9bff':'#ff9a1f';return '<div class="mrow"><div class="meter" role="img" aria-label="Confidence '+sc+' percent"><i style="width:'+sc+'%;background:'+col+'"></i></div><small>Estimated confidence '+sc+'%. This is a rough estimate from your answers, not a measurement.</small></div>'}
-function mains(){$('card').innerHTML='<h2>Mains (AC) LED strip</h2><div class="tags"><span class="c2">Very likely</span><span>AC mains plug</span></div><p>A strip or rope that plugs straight into a wall socket runs on mains voltage. It is a different product from the low-voltage strips this tool is built for.</p><div class="warn"><b>Safety:</b> Do not cut it, rewire it, or connect it to a low-voltage controller, WLED or an ESP board. Only use a dimmer or smart plug that is rated for LED loads at its voltage. For colour effects or smart control, a 5V, 12V or 24V strip with its own power supply is a safer choice, and this tool can help you identify one.</div><div class="row"><button class="ghost" id="again">Start over</button></div>';$('again').onclick=function(){reset();render()}}
-var MK=['Small arrows (→) between the LEDs or near the ends mean a pixel strip. They point the way data flows.','Letters beside the pads or wires: DI, DO or DIN (data), CI or CLK (clock), BI (backup data), R G B W (colour channels), WW CW (warm and cool white).','A voltage print such as DC5V, DC12V or DC24V on the strip edge, reel or box.','LED size such as 5050 (square) or 2835 (small rectangle), which helps with power estimates.','A model number or label on the case or box. Search it online with the words WLED or LED controller.'];
-function more(k,v,p,ch,conf){var h='',pix=k=='pix',td=[];
- if(!S.volt)td.push('Read the voltage: look for DC5V, DC12V or DC24V on the strip edge, reel or power adapter');
- if(S.hidden)td.push('Check the case or box for a model number or markings, and search it online');
- if(pix&&!S.chip)td.push('Find a chip name (WS2812B, WS2811, SK6812, WS2813, WS2815, APA102) on the strip, box or listing');
+
+function mains(focus){
+ var c=$('card');
+ c.innerHTML='<h2 tabindex="-1">Mains (AC) LED strip</h2>'+
+  '<div class="tags"><span class="c2">Very likely</span><span>AC mains plug</span></div>'+
+  '<p>A strip or rope that plugs straight into a wall socket runs on mains voltage. It is a different product from the low-voltage strips this tool is built for.</p>'+
+  '<div class="warn"><b>Safety</b>Do not cut it, rewire it, or connect it to a low-voltage controller, WLED or an ESP board. Only use a dimmer or a smart plug that is rated for LED loads at its voltage. For colour effects or smart control, a 5 V, 12 V or 24 V strip with its own power supply is safer.</div>'+
+  '<div class="row end">'+(H.length?'<button class="link" id="back" type="button">Back</button>':'')+'<button class="ghost" id="again" type="button">Start over</button></div>';
+ var ag=$('again');if(ag)ag.onclick=startOver;
+ var bk=$('back');if(bk)bk.onclick=function(){if(H.length){S=JSON.parse(H.pop());render(true)}};
+ if(focus)focusHead(c);
+}
+
+/* ---------- result parts ---------- */
+function fact(k,v){return '<div class="fact"><span>'+k+'</span><b>'+v+'</b></div>'}
+function list(a){return '<ul>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
+function ctlLabel(){var m={ir:'IR remote',ble:'Bluetooth app',wifi:'Wi-Fi app',switch:'Switch only',none:'Nothing yet','?':'Not sure'};return m[S.ctl]||'Unknown'}
+
+function score(){
+ var s=50,p=S.pins,k=S.kind;
+ if(p==2||p==5||p==6)s+=35;
+ else if(p==3)s+=22;
+ else if(p==4)s+=18;
+ if(S.chip)s+=20;
+ if(S.unsure)s-=22;
+ if(S.hidden)s-=12;
+ if(S.white=='y'||S.white=='ww')s+=4;
+ if(S.volt){
+  if(/label|printed|checked/i.test(S.vsrc))s+=14;
+  else s+=6;
+ }
+ if(k=='pix'&&p==4&&!S.chip&&!S.lab)s-=10;
+ if(k!='pix'&&p>2&&!S.cc)s-=4;
+ return Math.max(15,Math.min(97,s));
+}
+function meter(sc,conf){
+ var col=conf==3?'#2fd37a':conf==2?'#0a9bff':'#ff9a1f';
+ return '<div class="mrow"><div class="meter" role="img" aria-label="Confidence '+sc+' percent"><i style="width:'+sc+'%;background:'+col+'"></i></div><small>Estimated confidence '+sc+'%. This is a rough guide from your answers, not a measurement.</small></div>';
+}
+function conflict(ch,k){
+ if(k!='pix'||!ch)return '';
+ if(ch=='WS2812B'&&(S.white=='y'||S.white=='ww'))return 'You said the strip has a white LED, but WS2812B has no dedicated white LED. If the box says RGBW or RGBWW, the chip is more likely SK6812.';
+ if(ch=='SK6812'&&S.white=='n')return 'You said the strip has no white chip, but SK6812 is an RGBW chip. Check the box again.';
+ if(S.volt){
+  var exp=CH[ch]?CH[ch].v:'';
+  if(exp&&S.volt!=exp)return 'You said '+S.volt+', but '+ch+' usually runs at '+exp+'. Check the adapter label and the strip again before you power it.';
+ }
+ return '';
+}
+function wattsPerLed(k,ch){return k=='pix'?(CHW[ch]||0.3):(WPL[k]||0.2)}
+
+function tvLength(inches){
+ var n=parseFloat(inches);if(!(n>10))n=55;
+ return Math.round(2.7238*n)/100;
+}
+
+function calcBlock(k,v){
+ var L=S.len||5,D=S.dens||60,W=CALC.wire||'';
+ var fields='<div class="calc-in">'+
+  '<label for="calc-len">Length in metres<input id="calc-len" type="number" inputmode="decimal" min="0.1" step="0.5" value="'+L+'"></label>'+
+  '<label for="calc-dens">LEDs per metre<input id="calc-dens" type="number" inputmode="numeric" min="1" step="1" value="'+D+'"></label>'+
+  '<label for="calc-cable">Feed cable in metres<input id="calc-cable" type="number" inputmode="decimal" min="0.1" step="0.5" value="'+(CALC.cable||1)+'"></label>'+
+  '<label for="calc-wire">Wire size<select id="calc-wire"><option value="">Pick for me</option>'+
+   [22,20,18,16,14,12,10].map(function(a){return '<option value="'+a+'"'+(String(a)===String(W)?' selected':'')+'>'+a+' AWG</option>'}).join('')+
+  '</select></label></div>';
+ fields+='<div class="presets" id="calc-presets" role="group" aria-label="Presets"><span class="plabel">Preset</span>'+
+  '<button type="button" data-preset="tv">TV backlight</button>'+
+  '<button type="button" data-preset="desk">Desk</button>'+
+  '<button type="button" data-preset="shelf">Shelf</button></div>';
+ fields+='<div class="tv" id="calc-tvbox" hidden><label for="calc-tv">TV size in inches<input id="calc-tv" type="number" inputmode="numeric" min="20" max="120" step="1" value="'+(CALC.tv||55)+'"></label><p class="fine" id="calc-tv-out"></p></div>';
+ fields+='<div class="seg" id="calc-seg" role="group" aria-label="Brightness">'+
+  [['1','Full white'],['0.6','Bright colour'],['0.3','Dim scene']].map(function(x){
+   return '<button type="button" data-b="'+x[0]+'" aria-pressed="'+(x[0]==String(CALC.bright||1)?'true':'false')+'">'+x[1]+'</button>';
+  }).join('')+'</div>';
+ var h='<div class="calc">'+sec('plan','<h3>Plan your build</h3>'+
+  '<p class="help noprint">Type your own numbers. Everything below updates as you type.</p>'+fields+
+  '<div id="calc-out" aria-live="polite"></div>');
+ h+='<div class="row"><button class="ghost" type="button" id="copyplan">Copy plan</button><button class="ghost" type="button" id="copylink">Copy link</button></div>';
+ h+='<p class="fine noprint">The link keeps your answers and your numbers, so you can open the same plan on another device.</p>';
+ h+=sec('drop','<div id="calc-drop"></div>');
+ h+=sec('parts','<h3>Parts you may need</h3><div id="calc-parts"></div>'
+  +'<p class="fine">Estimates assume full white at the brightness you pick. Real strips often draw less. Check the product listing.</p>');
+ h+='</div>';
+ return h;
+}
+
+function diagBlock(){
+ return sec('diag','<h3>Wiring diagram</h3><div id="calc-wiring"></div>'+
+  '<p class="fine">Red is positive. Grey is ground. Blue is data. The diagram changes with your numbers.</p>');
+}
+
+function bindCalc(k,ch,v){
+ var lenEl=$('calc-len'),denEl=$('calc-dens'),out=$('calc-out'),seg=$('calc-seg');
+ var cableEl=$('calc-cable'),wireEl=$('calc-wire'),tvEl=$('calc-tv'),tvOut=$('calc-tv-out'),tvBox=$('calc-tvbox'),dropEl=$('calc-drop'),wireBox=$('calc-wiring'),presetBox=$('calc-presets'),partsEl=$('calc-parts');
+ if(!lenEl||!denEl||!out)return;
+ if(tvBox)tvBox.hidden=(CALC.preset!='tv');
+ var wpl=wattsPerLed(k,ch),bright=parseFloat(CALC.bright)||1,vn=parseFloat(v)||5;
+ var supplyList=vn==24?[1,2,3,5,6,8,10,12,15,20,25,30]:vn==12?[1,2,3,5,6,8,10,12.5,15,20,25,30,40]:[2,3,5,6,8,10,12,15,20,30,40,60];
+ var fuseList=[1,2,3,4,5,7.5,10,15,20,25,30,40];
+ var wireList=[[3,'22'],[5,'20'],[8,'18'],[12,'16'],[18,'14'],[25,'12'],[35,'10']];
+ function first(a,x){for(var i=0;i<a.length;i++){if(a[i]>=x)return a[i]}return null}
+ function setBright(b){
+  bright=b;CALC.bright=b;
+  if(seg&&seg.querySelectorAll)seg.querySelectorAll('[data-b]').forEach(function(x){x.setAttribute('aria-pressed',parseFloat(x.dataset.b)===b?'true':'false')});
+ }
+ function update(){
+  var L=parseFloat(lenEl.value);if(!(L>0))L=S.len||5;
+  var D=parseFloat(denEl.value);if(!(D>0))D=S.dens||60;
+  var cable=parseFloat(cableEl&&cableEl.value);if(!(cable>0))cable=1;
+  var leds=Math.max(1,Math.round(L*D)),watts=leds*wpl*bright,amps=watts/vn;
+  var supply=first(supplyList,amps*1.2),fuse=first(fuseList,amps*1.25);
+  var pick=wireEl&&wireEl.value?parseInt(wireEl.value,10):0,auto=0,i;
+  for(i=0;i<wireList.length;i++){
+   var gg=parseInt(wireList[i][1],10);
+   if(wireList[i][0]>=amps*1.25&&amps*RHO*(2*cable)/(AREA[gg]||AREA[18])<=0.03*vn){auto=gg;break}
+  }
+  var gauge=pick||auto||10;
+  var drop=amps*RHO*(2*cable)/(AREA[gauge]||AREA[18]),pct=drop/vn*100;
+  var feeds=Math.max(1,Math.ceil(amps/(vn==5?5:8)));
+  S.len=L;S.dens=D;
+  CALC.cable=cable;CALC.wire=pick?String(pick):'';
+  var facts=fact('LEDs',leds.toLocaleString())+
+   fact('Power',watts.toFixed(1)+' W')+
+   fact('Current',amps.toFixed(1)+' A')+
+   fact('Supply',supply?supply+' A / '+Math.round(supply*vn)+' W':'too big for one')+
+   fact('Fuse',fuse?fuse+' A':'split the run')+
+   fact('Wire',gauge+' AWG')+
+   fact('Power feeds',feeds+(feeds>1?' points':' point'));
+  var notes='';
+  if(amps>10&&vn==5)notes+='<p class="fine"><b>Note:</b> '+amps.toFixed(0)+' A at 5 V is a lot. A 12 V or 24 V strip is easier at this length.</p>';
+  notes+=feeds>1?'<p class="fine">Feed power at '+feeds+' points: both ends, then evenly along the run.</p>':'<p class="fine">One feed at the start is enough at this length.</p>';
+  if(!supply)notes+='<p class="fine"><b>Note:</b> This load is too large for one common supply. Split the strip into shorter runs.</p>';
+  out.innerHTML='<div class="facts">'+facts+'</div>'+notes;
+  var verdict=pct<=3?'That is fine.':pct<=6?'That is usable, but the far end may be a little dimmer.':'That is too much. Use thicker wire, a shorter cable, or move the supply closer.';
+  var needA=RHO*2*cable*amps/(0.03*vn),better='';
+  for(i=0;i<wireList.length;i++){if((AREA[parseInt(wireList[i][1],10)]||0)>=needA){better=wireList[i][1];break}}
+  var d10=amps*RHO*(2*cable)/AREA[10],advice='';
+  if(pct>3)advice=better?('To keep the drop under 3%, use '+better+' AWG.'):('Even 10 AWG loses '+(d10/vn*100).toFixed(1)+'% at this current. Move the supply closer to the strip, or use a 12 V or 24 V strip.');
+  if(dropEl)dropEl.innerHTML='<h3>Voltage drop in the cable</h3><p>At <b>'+amps.toFixed(1)+' A</b> over <b>'+cable+' m</b> of <b>'+gauge+' AWG</b>, you lose <b>'+drop.toFixed(2)+' V</b>, or <b>'+pct.toFixed(1)+'%</b> of '+vn+' V. '+verdict+'</p>'+(advice?'<p class="fine">'+advice+'</p>':'')+'<p class="fine">This is the drop in the feed cable only. The copper track inside the strip adds more over a long strip.</p>';
+  if(wireBox)wireBox.innerHTML=wiringSVG(k,v,amps,fuse,feeds);
+  LASTCALC={leds:leds,watts:watts,amps:amps,supply:supply,fuse:fuse,gauge:gauge,feeds:feeds,drop:drop,pct:pct,cable:cable,len:L,dens:D,volts:vn};
+  if(partsEl)partsEl.innerHTML=partsFor(k,v,LASTCALC);
+  if(tvOut)tvOut.textContent='A TV this size needs about '+tvLength(tvEl?tvEl.value:55).toFixed(1)+' m for four sides.';
+ }
+ lenEl.oninput=update;denEl.oninput=update;
+ if(cableEl)cableEl.oninput=update;
+ if(wireEl)wireEl.onchange=update;
+ if(tvEl)tvEl.oninput=function(){if(tvOut)tvOut.textContent='A TV this size needs about '+tvLength(tvEl.value).toFixed(1)+' m for four sides.'};
+ if(tvEl)tvEl.onchange=function(){if(CALC.preset=='tv'){lenEl.value=tvLength(tvEl.value);update()}};
+ lenEl.onblur=function(){if(!(parseFloat(lenEl.value)>0)){lenEl.value=S.len||5;update()}};
+ denEl.onblur=function(){if(!(parseFloat(denEl.value)>0)){denEl.value=S.dens||60;update()}};
+ if(cableEl)cableEl.onblur=function(){if(!(parseFloat(cableEl.value)>0)){cableEl.value=CALC.cable||1;update()}};
+ if(seg&&seg.querySelectorAll)seg.querySelectorAll('[data-b]').forEach(function(btn){btn.onclick=function(){setBright(parseFloat(btn.dataset.b)||1);update()}});
+ if(presetBox&&presetBox.querySelectorAll)presetBox.querySelectorAll('[data-preset]').forEach(function(btn){
+  btn.onclick=function(){
+   var name=btn.getAttribute('data-preset');
+   CALC.preset=name;
+   if(tvBox)tvBox.hidden=(name!='tv');
+   if(name=='tv'){lenEl.value=tvLength(tvEl?tvEl.value:55);denEl.value=30;if(cableEl)cableEl.value=1.5;setBright(0.6)}
+   else if(name=='desk'){lenEl.value=1.5;denEl.value=60;if(cableEl)cableEl.value=1;setBright(0.6)}
+   else{lenEl.value=1;denEl.value=60;if(cableEl)cableEl.value=1;setBright(1)}
+   presetBox.querySelectorAll('[data-preset]').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false')});
+   update();
+  };
+ });
+ update();
+}
+
+/* Parts that the calculator numbers point to. The list changes with the numbers. */
+function partsFor(k,v,C){
+ if(!C)return '';
+ var pix=k=='pix',vv=(v||'5V').replace('V',' V'),p=S.pins||0,out=[];
+ if(C.supply)out.push(['Power supply',C.supply+' A or more at '+vv+', about '+Math.round(C.supply*C.volts)+' W. The 20% spare is included.','led strip power supply '+(v||'5V')]);
+ else out.push(['Two power supplies','This load is too big for one common supply. Split the strip into shorter runs, each with its own supply.','led strip power supply '+(v||'5V')]);
+ out.push(['Fuse and holder',C.fuse?C.fuse+' A fuse on the positive feed, close to the supply.':'Split the runs, then fit one fuse to each.','inline fuse holder 5x20mm']);
+ out.push([C.gauge+' AWG wire','About '+C.cable+' m for the feed, plus a little spare. '+C.feeds+(C.feeds>1?' power feed points':' power feed point')+'.',C.gauge+' awg silicone wire']);
+ if(pix)out.push(['Level shifter, resistor and capacitor','A 74HCT125 for the data line, a 470 ohm resistor at the controller, and a 1000 uF capacitor at the strip start.','74hct125 level shifter 470 ohm resistor 1000uf capacitor']);
+ out.push([pix?'ESP32 board for WLED':'Controller for '+p+' pads',pix?'It runs the strip and gives you a web page and a phone app.':'It must match '+p+' pads and '+vv+'.',pix?'esp32 development board':'led strip controller '+p+' pad '+(v||'')]);
+ out.push(['Connectors','Clip connectors or JST-SM plugs that match '+p+' pads and the strip width.','jst-sm connector '+p+' pin led strip clip connector']);
+ if(C.pct>3)out.push(['Thicker wire or a shorter cable','Your drop is '+C.pct.toFixed(1)+'%. Aim for under 3%. Buy the next size up, or move the supply closer.','10 awg silicone wire']);
+ if(C.volts==5&&C.amps>10)out.push(['A 12 V or 24 V strip (a change, not an add-on)',''+C.amps.toFixed(0)+' A at 5 V needs very thick wire. A 12 V strip needs much less.','12v pixel strip ws2815']);
+ var h='<ul class="shop">';
+ out.forEach(function(x){
+  h+='<li><b>'+x[0]+'</b><span>'+x[1]+'</span>'+
+   shopLink(amazonURL(x[2]),'Search on Amazon',market().tag?' sponsored':'')+
+   shopLink(pihutURL(x[2]),'Search on The Pi Hut','')+'</li>';
+ });
+ h+='</ul><p class="fine">This list follows your numbers. Check the voltage, the pad count and the strip width before you order.</p>';
+ if(market().tag)h+='<p class="fine">Some links are affiliate links. They cost you nothing, and they help support this page.</p>';
+ return h;
+}
+
+function tiers(k,v,p,ch){
+ var pix=k=='pix',vv=v||'matching';
+ var h='<h3>Three ways to build it</h3>';
+ h+='<div class="tier"><b>Bare minimum</b><ul>'+
+  (pix?'<li>The strip.</li><li>A '+vv+' power supply with enough current. Use the calculator above.</li><li>A WLED-ready ESP32 board, or the controller that came with the strip.</li><li>Three wires: power, data and ground. Join all the grounds.</li>':
+       '<li>The strip.</li><li>A '+vv+' power supply with enough current.</li><li>A controller, dimmer or remote that matches the '+p+' pads.</li>')+
+  '</ul><p class="fine">It works. The far end may be dim, and the data can glitch.</p></div>';
+ h+='<div class="tier"><b>Recommended</b><ul>'+
+  (pix?'<li>A 3.3 V to 5 V level shifter on the data line.</li><li>A 330 to 470 ohm resistor in the data line, at the controller end.</li><li>A 1000 uF capacitor across power at the strip start.</li>':'')+
+  '<li>A fuse on the positive lead, sized with the calculator.</li>'+
+  '<li>Power fed in at both ends of a long run.</li>'+
+  '<li>A power supply with about 20% spare current.</li>'+
+  '<li>An aluminium channel for a bright strip. It spreads the heat.</li></ul>'+
+  '<p class="fine">Tools: a small screwdriver, wire strippers and a multimeter. A soldering iron is only needed for bare pads.</p></div>';
+ h+='<h3>Why the recommended build is better</h3><ul>'+
+  (pix?'<li><b>No flicker.</b> The level shifter and the resistor keep the data signal clean.</li>':'')+
+  '<li><b>No fading.</b> A bigger supply and two feeds stop the far end from going dim.</li>'+
+  (pix?'<li><b>No random flashes.</b> The capacitor smooths the power when effects switch on.</li>':'')+
+  '<li><b>Safer.</b> The fuse limits the current if a wire shorts.</li>'+
+  '<li><b>Longer life.</b> The channel keeps the LEDs cooler.</li></ul>';
+ h+='<h3>Other ways</h3>'+list(pix?
+  ['A ready-made pixel controller with WLED already installed, such as Athom or Gledopto. No flashing.',
+   'ESPHome if you use Home Assistant and want the strip inside it.',
+   'FastLED if you want your own animation code and no network.',
+   'A 12 V or 24 V pixel strip for a long run at the same power.',
+   'A COB strip for a smooth light with no dots. It is not addressable, so no per-LED effects.']:
+  ['A ready-made controller with a remote that matches the pads and the voltage.',
+   'A PWM dimmer for brightness only.',
+   'A smart plug for on and off only.',
+   'ESPHome or WLED with a MOSFET board if you want app control.']);
+ return h;
+}
+
+function guides(k,v,p,ch){
+ var pix=k=='pix';
+ var h=sec('wled',wledSection(k,v,p,ch));
+ if(pix)h+=sec('fastled',fastledSection(ch));
+ h+=sec('table',toolTable(pix));
+ h+=sec('check',checklist(k,v,p,ch));
+ h+=shopSection(k);
+ return h;
+}
+
+function wledSection(k,v,p,ch){
+ var pix=k=='pix';
+ var h='<details class="deep"><summary>Set up WLED'+(pix?'':' (PWM)')+'</summary><div class="body">';
+ h+='<p>WLED is free firmware for an ESP32 or ESP8266 board. It gives you a web page and a phone app. You do not write code.</p>';
+ if(pix){
+  h+='<ol>'+
+   '<li>Buy an ESP32 board with a USB port.</li>'+
+   '<li>Open <a href="https://install.wled.me/" target="_blank" rel="noopener">install.wled.me</a> in Chrome or Edge. Connect the board by USB and flash it.</li>'+
+   '<li>Join the WLED-AP Wi-Fi network. Open 4.3.2.1 and enter your home Wi-Fi details.</li>'+
+   '<li>Open Settings, then LED preferences. Set the LED type to <b>'+(ch||'your chip')+'</b>, the length to the number of LEDs, and the GPIO to the pin you wired.</li>'+
+   '<li>Set the current limit to the amps of your supply. This stops the strip from pulling more than the supply can give.</li></ol>';
+  h+='<p><b>Good to know</b></p>'+list([
+   'One ESP32 can drive several outputs, so two runs can share one board.',
+   'Use a 3.3 V to 5 V level shifter when the data wire is longer than about 1 m.',
+   'One ESP32 drives about 2000 LEDs smoothly. More LEDs lower the frame rate.',
+   'WLED has effects, presets, segments, sync between controllers, Home Assistant, Alexa and Google Home.',
+   'A microphone or line-in board makes the lights react to music.',
+   'The docs are at <a href="https://kno.wled.ge/" target="_blank" rel="noopener">kno.wled.ge</a>.']);
+  h+='<p><b>Two runs on one board</b></p>'+list([
+   'One ESP32 has many output pins. You can connect two strips to two pins.',
+   'In WLED, add a second output. Give it its own GPIO, LED count and start index.',
+   'Each run needs its own data wire. The runs share the ground and the power supply.',
+   'Add the current of both runs together when you size the supply. Use the calculator twice and add the amps.',
+   'Use it for two sides of a room, or for one strip on each side of a TV.']);
+ }else{
+  h+='<p>WLED can also drive a '+p+'-pad strip with a MOSFET board. You get a web page, a phone app and Home Assistant control.</p>';
+  h+='<ol><li>Flash an ESP32 with WLED from install.wled.me.</li><li>Add a MOSFET board rated for '+v+' and your current.</li><li>In WLED, choose a PWM output and set the type to '+(p==2?'single colour':p==3?'CCT':'RGB')+'.</li></ol>';
+  h+='<p>A ready-made controller with a remote is simpler if you do not want a network.</p>';
+ }
+ return h+'</div></details>';
+}
+
+function fastledSection(ch){
+ var h='<details class="deep"><summary>Use FastLED (write your own code)</summary><div class="body">';
+ h+='<p>FastLED is a free library for Arduino and C++. You write a short sketch. The board runs it with no web page and no Wi-Fi.</p>';
+ h+='<p><b>Pick FastLED when</b> you want your own animation, a button or a sensor to trigger it, or a fixed effect that just runs. <b>Pick WLED instead</b> when you want effects, a phone app and no code.</p>';
+ h+='<pre class="code" id="code-fastled">'+FASTLED_CODE+'</pre>';
+ h+='<button class="link" type="button" data-copy="code-fastled">Copy the sketch</button>';
+ h+=list([
+  'Change <b>LED_PIN</b> to the pin you wired. GPIO 5 is only an example.',
+  'Change <b>LED_TYPE</b> to your chip: '+(ch||'WS2812B')+'.',
+  'For APA102, use <b>FastLED.addLeds&lt;APA102, DATA_PIN, CLOCK_PIN, BGR&gt;(leds, NUM_LEDS);</b>',
+  'Change 5 and 2000 in setMaxPowerInVoltsAndMilliamps to your voltage and your supply current in milliamps. FastLED then dims the strip before it pulls too much.',
+  'FastLED does not fully support RGBW strips. Use WLED for SK6812 RGBW.',
+  'Install it in the Arduino IDE: Sketch, Include Library, Manage Libraries, then search for FastLED. The docs are at <a href="https://fastled.io/" target="_blank" rel="noopener">fastled.io</a>.']);
+ return h+'</div></details>';
+}
+
+function toolTable(pix){
+ var h='<details class="deep"><summary>WLED, ESPHome or FastLED: which one?</summary><div class="body"><table class="tbl"><thead><tr><th>Tool</th><th>You do</th><th>Best for</th><th>Runs on</th></tr></thead><tbody>'+
+  '<tr><td>WLED</td><td>Click on a web page</td><td>Effects, app, Home Assistant, no code</td><td>ESP32, ESP8266</td></tr>'+
+  '<tr><td>ESPHome</td><td>Edit a YAML file</td><td>Home Assistant automations</td><td>ESP32, ESP8266</td></tr>'+
+  (pix?'<tr><td>FastLED</td><td>Write C++ code</td><td>Your own animations, buttons, sensors</td><td>Arduino, ESP32, Teensy</td></tr>':'')+
+  '<tr><td>Ready-made controller</td><td>Nothing</td><td>A quick install with no flashing</td><td>Its own board</td></tr>'+
+  '</tbody></table></div></details>';
+ return h;
+}
+
+function market(){
+ var lang=(typeof navigator!=='undefined'&&navigator.language)||'en-US';
+ var r=(lang.split('-')[1]||'').toUpperCase();
+ if(r&&AFF.markets&&AFF.markets[r])return AFF.markets[r];
+ return {host:AFF.amazon,tag:AFF.tag};
+}
+function amazonURL(q){
+ var m=market(),u='https://'+m.host+'/s?k='+encodeURIComponent(q);
+ if(m.tag)u+='&tag='+encodeURIComponent(m.tag);
+ return u;
+}
+function pihutURL(q){return 'https://thepihut.com/search?q='+encodeURIComponent(q)}
+function shopLink(href,text,extra){
+ return '<a href="'+href+'" target="_blank" rel="noopener'+(extra||'')+'">'+text+'</a>';
+}
+
+/* key, name, why, search words. The key is stable, so a shared link keeps the ticks. */
+var SHOP=[
+ ['board','ESP32 development board','Runs WLED, ESPHome or your own FastLED code. Buy one with USB-C.','esp32 development board'],
+ ['psu','Power supply','Size it with the calculator. Keep about 20% spare current.','led strip power supply'],
+ ['fuse','Fuse holder and fuses','Limits the current if a wire shorts. Fit it on the positive lead.','inline fuse holder 5x20mm'],
+ ['shifter','Level shifter (74HCT125)','Lifts the 3.3 V data from the ESP32 to 5 V. Stops flicker.','74hct125 level shifter module'],
+ ['rc','Resistor and capacitor kit','A 330 to 470 ohm resistor for the data line, and a 1000 uF capacitor for the power.','resistor capacitor assortment kit'],
+ ['conn','JST-SM connectors or clip connectors','Match the pad count and the strip width. Clips need no soldering.','jst-sm 3 pin connector'],
+ ['wire','18 AWG wire','Thick enough for the current on a 5 m run. Thin wire loses voltage.','18 awg silicone wire'],
+ ['channel','Aluminium channel and diffuser','Spreads the heat and hides the dots. Get one that fits the strip width.','aluminium led strip channel diffuser']
+];
+
+function shopParts(k){return k=='pix'?SHOP:SHOP.filter(function(x){return x[0]!='shifter'})}
+function ownOf(key){return !!(S.own&&S.own[key])}
+
+function shopItems(k){
+ var buy=0,html=shopParts(k).map(function(x){
+  var own=ownOf(x[0]),q=x[3]+(x[0]=='psu'&&S.volt?' '+S.volt:'');
+  if(!own)buy++;
+  return '<li'+(own?' class="own"':'')+'><b>'+(own?'<s>'+x[1]+'</s>':x[1])+'</b><span>'+x[2]+'</span>'+
+   (own?'<em class="own-tag">You have this</em>':
+    shopLink(amazonURL(q),'Search on Amazon',market().tag?' sponsored':'')+
+    shopLink(pihutURL(q),'Search on The Pi Hut',''))+'</li>';
+ }).join('');
+ return {html:html,buy:buy};
+}
+
+function shopText(k,all){
+ var lines=[];
+ shopParts(k).forEach(function(x){
+  var own=ownOf(x[0]);
+  if(own&&!all)return;
+  lines.push('- '+(own?'[have] ':'')+x[1]+': '+x[2]);
+ });
+ if(!lines.length)return 'Nothing left to buy. You have every part on the list.\n\nFrom "What LED strip do I have?"';
+ return (all?'My LED strip shopping list':'LED strip parts still to buy')+'\n\n'+lines.join('\n')+'\n\nFrom "What LED strip do I have?"';
+}
+
+function shopHTML(k){
+ return '<h3>LED strip shopping list</h3><ul>'+shopParts(k).map(function(x){
+  return '<li>'+(ownOf(x[0])?'<s>'+x[1]+'</s> (you have this)':x[1])+' - '+x[2]+'</li>';
+ }).join('')+'</ul>';
+}
+
+function shopSection(k){
+ var parts=shopParts(k),d=shopItems(k);
+ var h='<details class="deep noprint"><summary>What do you already own?</summary><div class="body">';
+ h+='<p>Tick the parts you have. The shopping list marks them, and the copies leave them out. Your ticks stay in the share link.</p>';
+ h+='<ul class="check">'+parts.map(function(x){
+  return '<li><label><input type="checkbox" data-own="'+x[0]+'"'+(ownOf(x[0])?' checked':'')+'> <span>'+x[1]+'</span></label></li>';
+ }).join('')+'</ul>';
+ h+='<p class="fine">With nothing ticked, the list shows every part.</p>';
+ h+='</div></details>';
+ var shop='<details class="deep"><summary>Shopping list<span class="pill" id="shop-sum">'+d.buy+' to buy</span></summary><div class="body">';
+ shop+='<p>Buy only what the calculator says you need. Prices and stock change, so the links are searches, not single products.</p>';
+ shop+='<ul class="shop" id="shop-list">'+d.html+'</ul>';
+ if(market().tag)shop+='<p class="fine">Some links are affiliate links. They cost you nothing, and they help support this page.</p>';
+ shop+='<p class="fine">Check the voltage, the pad count and the strip width before you order.</p>';
+ shop+='<div class="row"><button class="ghost" type="button" id="copyfull" title="Copies a formatted list. Items you own are crossed out.">Copy full list</button><button class="ghost" type="button" id="copybuy" title="Copies plain text. Only the items you still need.">Copy to-buy list</button></div>';
+ return h+sec('shop',shop+'</div></details>');
+}
+function checkPanel(){
+ return '<div class="warn"><b>Check the voltage another way</b>'+
+  '<p>Use any one of these. Each one is enough.</p><ol>'+
+  '<li>Read the power adapter label. Find Output and the number before V.</li>'+
+  '<li>Look for DC5V, DC12V or DC24V printed on the strip, the reel or the box.</li>'+
+  '<li>Count the LEDs between two cut marks: 1 means 5 V, 3 means 12 V, 6 means 24 V.</li>'+
+  '<li>Search the model number from the box or the listing online.</li></ol>'+
+  '<div class="row">'+['5V','12V','24V'].map(function(x){
+    return '<button class="ghost" data-v="'+x+'" type="button">I checked: '+x+'</button>';
+  }).join('')+'</div></div>';
+}
+
+var MK=[
+ 'Small arrows between the LEDs or near the ends mean a pixel strip. They point the way data flows.',
+ 'Letters beside the pads or wires: DI, DO or DIN (data), CI or CLK (clock), BI (backup data), R G B W (colour channels), WW CW (warm and cool white).',
+ 'A voltage print such as DC5V, DC12V or DC24V on the strip edge, the reel or the box.',
+ 'LED size such as 5050 (square) or 2835 (small rectangle). This helps with power estimates.',
+ 'A model number or label on the case or the box. Search it online with the words WLED or LED controller.'
+];
+
+function more(k,v,p,ch,conf){
+ var h='',pix=k=='pix',td=[];
+ if(!S.volt)td.push('Read the voltage: look for DC5V, DC12V or DC24V on the strip edge, the reel or the power adapter');
+ if(S.hidden)td.push('Check the case or the box for a model number or markings, then search it online');
+ if(S.unsure)td.push('Look for a small chip beside each LED. A chip means a pixel strip');
+ if(pix&&!S.chip)td.push('Find a chip name (WS2812B, WS2811, SK6812, WS2813, WS2815, APA102) on the strip, the box or the listing');
  if(pix&&p==4&&!S.lab)td.push('Read the letters beside the four pads: DI + BI is a backup-data strip, DI + CI is a clock strip');
- if(S.conf==1)td.push('Look for small arrows (→) between the LEDs, which mean a pixel strip');
- if(td.length&&conf<3)h+='<h3>To be more sure</h3>'+list(td);
- if(S.hidden||conf<2)h+='<h3>Markings worth looking for</h3>'+list(MK);
- if(pix&&S.ctl&&S.ctl!='none')h+='<div class="warn"><b>Good news:</b> pixel strips are often sold with a basic controller that only shows one colour or preset effects, or is locked to an app. The strip can do much more. Swapping the controller for WLED or ESPHome, and keeping your strip and power supply, unlocks per-LED control.</div>';
- h+=inv(k);return h+'<h3>What you could use</h3><ul>'+recs(k,v,p,ch).map(function(x){return'<li><b>'+x[0]+':</b> '+x[1]+'</li>'}).join('')+'</ul>'}
-function recs(k,v,p,ch){var pix=k=='pix',r=[],w=pix?'a 60 LED per metre pixel strip can draw about 18 W per metre at full white':'5050 colour strips use roughly 7 to 14 W per metre, simpler strips often less';
- r.push(['Power supply','A regulated '+(v||'matching')+' DC supply. Add 20% headroom: watts = W per metre × length × 1.2. As a guide, '+w+'. Check the listing for the real figure.'+(v=='5V'?' For short runs, a USB-A or USB-C charger that supplies 5V at 2 A or more works, and one port can often power the controller too.':'')+(v=='24V'?' Check that any controller you pick is rated for 24V.':'')]);
- if(pix){r.push(['WLED','Free firmware for an ESP32 or ESP8266 board, with a web page, phone app, 100+ effects and per-LED control. Works with Home Assistant, Alexa and Google Home. The easiest way to unlock a pixel strip.']);
-  r.push(['ESPHome','Flash an ESP32 with ESPHome and use its addressable light support ('+(ch=='APA102'?'the fastled_spi platform':'such as esp32_rmt_led_strip, neopixelbus or fastled_clockless')+') to manage the strip fully inside Home Assistant.']);
-  r.push(['Ready-made controller','A boxed pixel controller with an app or remote suits anyone who does not want to build. Check that it lists '+(ch||'your chip')+' and your voltage.'])}
- else{if(k=='single')r.push(['Dimmer or relay','A PWM dimmer for brightness, or just a switch, relay or smart plug if you only need on and off.']);
-  r.push(['Ready-made controller','A Wi-Fi, Bluetooth or remote controller that matches '+p+' pads and your voltage.']);
-  r.push(['WLED or ESPHome','An ESP32 plus MOSFET driver boards can run this strip in WLED (PWM outputs) or in ESPHome as a '+{single:'monochromatic',rgb:'rgb',rgbw:'rgbw',rgbcct:'rgbww',cct:'cwww'}[k]+' light. The MOSFETs must be rated for your voltage and current.'])}
- r.push(['Relays and switching','A relay (or MOSFET) on the DC side switches the strip off completely. '+(pix?'Pixel strips keep drawing a small standby current even when off, so a relay on the supply saves power. ':'A relay only gives on and off, not dimming. ')+'For mains, use a ready-made smart plug or a relay module rated for the load.']);
- r.push(['Extras',pix?'A 1000 µF capacitor across power at the strip start, a 330 to 470 Ω resistor in the data line, a 3.3V to 5V level shifter when using an ESP32, a fuse on the supply, and power fed in at both ends of long strips.':'A fuse on the supply, wire thick enough for the current (long runs lose voltage), and an aluminium channel for bright strips.']);
- return r}
-function inv(k){var pix=k=='pix',L,v,t;
- if(pix){v='Not normally. Pixel strips expect normal (non-inverted) data.';L=[['Data line','Normal polarity. Only invert if something between the controller and the strip flips it, such as a single transistor, a 74HC04 or 74HC14, or an optocoupler.']];t='If nothing lights, or you see random colours, check data polarity, timing and that grounds are joined.'}
- else if(S.pins>2){if(S.cc=='k'){v='No. This strip expects a normal signal.';L=[['Shared GND (common cathode)','Voltage on a colour pad lights that colour, so the signal is normal. It needs a controller that outputs voltage on the colour pads (high-side). A controller made for shared V+ strips will not work.']]}
-  else{v='Yes. This strip expects an inverted signal.';L=[['Shared V+ (common anode)','A colour lights when its pad is pulled to ground, so each pad is active-low. A low-side N-channel MOSFET board already does this inversion in hardware, so the firmware stays normal. If a pad is wired straight to an output pin, invert that output.'+(S.cc=='?'?' You were not sure, but almost all strips are shared V+.':'')]]}
-  t='If the strip is fully on at 0% and dim at 100%, the signal is the wrong way round. Flip the invert option in your firmware.'}
- else return '';
- return '<h3>Will you need inverted signals?</h3><p>'+v+'</p>'+list(L.map(function(x){return '<b>'+x[0]+':</b> '+x[1]}))+'<h3>How to test it</h3>'+list([t,'In WLED look for an invert option on the output. In ESPHome set inverted: true on the pin. Names vary by firmware version, so check its docs.'])}
-reset();render();
+ if(!pix&&p>2&&!S.cc)td.push('Read the shared pad label: plus (+) is the common case, minus (GND) is rare');
+ if(td.length&&conf<3)h+=sec('sure','<h3>To be more sure</h3>'+list(td));
+ if(S.hidden||conf<2)h+=sec('marks','<h3>Markings worth looking for</h3>'+list(MK));
+ if(pix&&S.ctl&&S.ctl!='none'&&S.ctl!='?')h+=sec('good','<div class="warn"><b>Good news</b>Pixel strips are often sold with a basic controller that shows one colour or preset effects, or is locked to an app. The strip can do much more. A new controller, such as WLED or ESPHome, and your existing strip and power supply unlock per-LED control.</div>');
+ return h;
+}
+
+function inv(k){
+ var pix=k=='pix',L,v,t;
+ if(pix){
+  v='Not normally. Pixel strips expect normal (non-inverted) data.';
+  L=[['Data line','Normal polarity. Only invert if something between the controller and the strip flips it, such as a single transistor, a 74HC04 or 74HC14, or an optocoupler.']];
+  t='If nothing lights, or you see random colours, check data polarity, timing, and that the grounds are joined.';
+ }else if(S.pins>2&&TY[k]){
+  if(S.cc=='k'){
+   v='No. This strip expects a normal signal.';
+   L=[['Shared GND (common cathode)','Voltage on a colour pad lights that colour, so the signal is normal. It needs a controller that puts voltage on the colour pads. A controller made for shared V+ strips will not work.']];
+  }else{
+   v='Yes. This strip expects an inverted signal.';
+   L=[['Shared V+ (common anode)','A colour lights when its pad is pulled to ground, so each pad is active-low. A low-side N-channel MOSFET board does this inversion in hardware, so the firmware stays normal. If a pad is wired straight to an output pin, invert that output.'+(S.cc=='?'?' You were not sure, but almost all strips are shared V+.':'')]];
+  }
+  t='If the strip is fully on at 0% and dim at 100%, the signal is the wrong way round. Flip the invert option in your firmware.';
+ }else return '';
+ return '<h3>Will you need inverted signals?</h3><p>'+v+'</p>'+list(L.map(function(x){return '<b>'+x[0]+':</b> '+x[1]}))+'<h3>How to test it</h3>'+list([t,'In WLED look for an invert option on the output. In ESPHome set inverted: true on the pin. Names vary by version, so check the docs.']);
+}
+
+/* ---------- diagrams, share link and checklist ---------- */
+function pinsFig(){
+ var o='<figure class="fig"><svg viewBox="0 0 340 120" role="img" aria-label="A strip end with four metal pads, and a plug with four pins">';
+ o+='<rect x="6" y="14" width="190" height="46" rx="10" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".3"/>';
+ for(var i=0;i<4;i++)o+='<rect x="'+(24+i*44)+'" y="24" width="32" height="26" rx="5" fill="'+COLS[i]+'"/>';
+ o+='<text x="101" y="78" text-anchor="middle" class="lbl">pads at the cut end</text>';
+ o+='<rect x="224" y="14" width="104" height="46" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35"/>';
+ for(i=0;i<4;i++)o+='<rect x="'+(236+i*22)+'" y="26" width="10" height="22" rx="3" fill="currentColor" fill-opacity=".5"/>';
+ o+='<text x="276" y="78" text-anchor="middle" class="lbl">pins in a plug</text>';
+ return o+'</svg><figcaption>Count the metal pads, or the pins in the plug. A cut mark is not a pad.</figcaption></figure>';
+}
+
+function cutFig(){
+ var o='<figure class="fig"><svg viewBox="0 0 340 100" role="img" aria-label="Two cut marks with three LEDs between them">';
+ o+='<rect x="6" y="18" width="328" height="46" rx="10" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".3"/>';
+ [40,190].forEach(function(x){o+='<line x1="'+x+'" y1="12" x2="'+x+'" y2="72" stroke="#ff9a1f" stroke-width="2" stroke-dasharray="4 4"/>'});
+ for(var i=0;i<3;i++)o+='<circle cx="'+(66+i*42)+'" cy="41" r="7" fill="currentColor" fill-opacity=".55"/>';
+ for(i=0;i<3;i++)o+='<circle cx="'+(216+i*42)+'" cy="41" r="7" fill="currentColor" fill-opacity=".55"/>';
+ o+='<text x="115" y="90" text-anchor="middle" class="lbl">3 LEDs</text>';
+ o+='<text x="265" y="90" text-anchor="middle" class="lbl">3 LEDs</text>';
+ return o+'</svg><figcaption>Count the LEDs between two dashed cut lines.</figcaption></figure>';
+}
+
+function wiringSVG(k,v,amps,fuse,feeds){
+ var pix=k=='pix',vv=v||'5V',a=amps?amps.toFixed(1)+' A':'',i;
+ var o='<svg class="diagram" viewBox="0 0 720 300" role="img" aria-label="Wiring diagram: power supply, fuse, controller, data line and power injection points">';
+ o+='<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8892a6"/></marker></defs>';
+ o+='<rect x="14" y="30" width="170" height="64" rx="10" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>';
+ o+='<text x="28" y="56" font-weight="700">Controller</text>';
+ o+='<text x="28" y="76" class="lbl">'+(pix?'ESP32 with WLED':'WLED or the remote controller')+'</text>';
+ o+='<rect x="14" y="122" width="170" height="64" rx="10" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>';
+ o+='<text x="28" y="148" font-weight="700">Power supply</text>';
+ o+='<text x="28" y="168" class="lbl">'+vv+(a?' / '+a:'')+'</text>';
+ o+='<rect x="330" y="30" width="376" height="160" rx="12" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>';
+ o+='<text x="348" y="52" class="lbl">LED strip</text>';
+ for(i=0;i<12;i++)o+='<circle cx="'+(352+i*30)+'" cy="112" r="6" fill="currentColor" fill-opacity=".55"/>';
+ o+='<line x1="184" y1="62" x2="322" y2="62" stroke="#0a7cff" stroke-width="2.5" marker-end="url(#arw)"/>';
+ if(pix)o+='<rect x="238" y="55" width="30" height="14" rx="3" fill="var(--card)" stroke="#0a7cff" stroke-width="2"/>';
+ o+='<text x="253" y="48" text-anchor="middle" class="lbl">'+(pix?'data + 470 ohm':'signal')+'</text>';
+ o+='<line x1="184" y1="154" x2="248" y2="154" stroke="#ff3b6b" stroke-width="2.5"/>';
+ o+='<rect x="248" y="142" width="60" height="24" rx="6" fill="var(--card)" stroke="#ff3b6b" stroke-width="2"/>';
+ o+='<text x="278" y="158" text-anchor="middle" font-size="11" fill="#ff3b6b">fuse</text>';
+ o+='<text x="278" y="136" text-anchor="middle" class="lbl">'+(fuse?fuse+' A':'')+'</text>';
+ o+='<line x1="308" y1="154" x2="322" y2="154" stroke="#ff3b6b" stroke-width="2.5" marker-end="url(#arw)"/>';
+ o+='<path d="M100 186 L100 206 L320 206 L320 184 L330 184" fill="none" stroke="#8892a6" stroke-width="2" marker-end="url(#arw)"/>';
+ o+='<text x="106" y="222" class="lbl">GND, join all grounds</text>';
+ if(feeds>1){
+  var start=330,w=372;
+  o+='<line x1="'+start+'" y1="252" x2="'+(start+w)+'" y2="252" stroke="#8892a6" stroke-width="2" stroke-dasharray="5 5"/>';
+  for(i=0;i<feeds;i++){
+   var x=start+(w*i)/Math.max(1,feeds-1);
+   o+='<line x1="'+x+'" y1="252" x2="'+x+'" y2="194" stroke="#ff3b6b" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arw)"/>';
+  }
+  o+='<text x="330" y="274" class="lbl">Power feeds: '+feeds+'. Connect '+vv+' and GND at each point.</text>';
+ }else{
+  o+='<text x="330" y="252" class="lbl">One power feed at the strip start is enough here.</text>';
+ }
+ return o+'</svg>';
+}
+
+function checklist(k,v,p,ch){
+ var pix=k=='pix';
+ var steps=[
+  'Buy the strip, the power supply and the parts from the shopping list.',
+  'Cut the strip at a marked line, if you need a shorter length. Fit the connectors.',
+  'Put the strip in the channel, if you use one.',
+  'Mount the power supply near the strip. Keep the feed cable short.',
+  'Fit the fuse on the positive wire, between the supply and the strip.',
+  pix?'Wire the data line from the controller to the strip. Fit the 470 ohm resistor near the controller.':'Wire the colour channels from the controller to the strip.',
+  'Join all the grounds: controller, supply and strip.',
+  pix?'Fit the 1000 uF capacitor across power at the strip start.':'',
+  'Add power feeds along the strip if the calculator asks for more than one.',
+  'Check every joint before you switch on.',
+  'Set the strip type, the LED count and the current limit in the software.',
+  'Turn on at low brightness. Compare the far end with the near end, and add a feed if it is dimmer.',
+  'Write the voltage and the current on the power supply label.'
+ ].filter(Boolean);
+ var h='<details class="deep"><summary>Checklist for the build</summary><div class="body"><ul class="check">';
+ steps.forEach(function(s){h+='<li><label><input type="checkbox"> <span>'+s+'</span></label></li>'});
+ h+='</ul><p class="fine">The boxes print too, so you can tick them as you go.</p></div></details>';
+ return h;
+}
+
+function clean(s){return String(s).replace(/[<>&"']/g,'').slice(0,120)}
+
+function shareURL(){
+ var o={pins:S.pins,kind:S.kind,unsure:S.unsure,conn:S.conn,volt:S.volt,vsrc:S.vsrc,white:S.white,lab:S.lab,chip:S.chip,ctl:S.ctl,hidden:S.hidden,cc:S.cc,len:S.len,dens:S.dens,cable:CALC.cable,wire:CALC.wire,bright:CALC.bright,tv:CALC.tv,d:S.d,e:S.ev,own:S.own,print:PRINT};
+ var base=(typeof location!=='undefined')?location.href.split('#')[0]:'';
+ return base+'#s='+encodeURIComponent(JSON.stringify(o));
+}
+
+function restore(){
+ if(typeof location==='undefined')return false;
+ var m=/#s=([^&]+)/.exec(location.hash||'');
+ if(!m)return false;
+ try{
+  var o=JSON.parse(decodeURIComponent(m[1]));
+  ['pins','unsure','hidden','len','dens'].forEach(function(k){
+   var x=o[k];
+   S[k]=(typeof x==='number'&&isFinite(x))?x:null;
+  });
+  ['kind','conn','volt','vsrc','white','lab','chip','ctl','cc'].forEach(function(k){
+   if(typeof o[k]==='string')S[k]=clean(o[k]);
+  });
+  if(o.d&&typeof o.d==='object')Object.keys(o.d).forEach(function(k){if(/^[a-z]{1,10}$/.test(k)&&o.d[k]===1)S.d[k]=1});
+  if(Object.prototype.toString.call(o.e)==='[object Array]')S.ev=o.e.slice(0,20).filter(function(x){return typeof x==='string'}).map(clean);
+  if(o.own&&typeof o.own==='object')Object.keys(o.own).forEach(function(x){if(o.own[x]===1&&SHOP.some(function(y){return y[0]==x}))S.own[x]=1});
+  if(o.print&&typeof o.print==='object')PSEC.forEach(function(x){if(o.print[x[0]]===0||o.print[x[0]]===1)PRINT[x[0]]=o.print[x[0]]});
+  if(typeof o.cable==='number'&&o.cable>0)CALC.cable=o.cable;
+  if(typeof o.wire==='string')CALC.wire=clean(o.wire);
+  if(typeof o.bright==='number'&&o.bright>0)CALC.bright=o.bright;
+  if(typeof o.tv==='number'&&o.tv>0)CALC.tv=o.tv;
+  return true;
+ }catch(e){return false}
+}
+
+function planText(name,label,pads,volts,score){
+ var c=LASTCALC,out='LED strip plan\n';
+ out+='Type: '+name+' ('+label+', '+score+'%)\n';
+ out+='Pads: '+pads+'   Voltage: '+(volts||'unknown')+'\n';
+ if(c){
+  out+='Length: '+c.len+' m, '+c.leds+' LEDs at '+c.dens+' per metre\n';
+  out+='Power: '+c.watts.toFixed(1)+' W, '+c.amps.toFixed(1)+' A at '+c.volts+' V\n';
+  out+='Supply: '+(c.supply?c.supply+' A / '+Math.round(c.supply*c.volts)+' W':'split into runs')+'\n';
+  out+='Fuse: '+(c.fuse?c.fuse+' A':'-')+'   Wire: '+c.gauge+' AWG   Power feeds: '+c.feeds+'\n';
+  out+='Voltage drop: '+c.drop.toFixed(2)+' V ('+c.pct.toFixed(1)+'%) over '+c.cable+' m of feed cable\n';
+ }
+ out+='From "What LED strip do I have?"';
+ return out;
+}
+
+/* Print sections. Each section has its own tick box. The browser print events open the folded parts, so the button, Ctrl+P and "Save as PDF" all print the same page. */
+var PSEC=[
+ ['result','Strip result','The strip name, pads, voltage and confidence.',1],
+ ['have','What you have','What the strip is, and how its white works.',1],
+ ['can','What you can do','The effects and jobs this strip can do.',1],
+ ['need','What you will need','The controller and parts that match this strip.',1],
+ ['voltage','Voltage','The voltage, why, and the buttons to check it.',1],
+ ['conn','About your connector','A note about the plug or pads on your strip.',1],
+ ['warn','Heads up','The safety and brightness warning for this strip.',1],
+ ['conflict','Answers do not agree','A warning when two answers do not fit.',1],
+ ['inv','Inverted signals','Whether the strip needs an inverted signal, and how to test it.',1],
+ ['worked','How we worked it out','The clues you gave, in order.',1],
+ ['sure','To be more sure','Checks that would raise the confidence.',1],
+ ['marks','Markings worth looking for','The labels, arrows and numbers to look for on the strip.',1],
+ ['good','Good news','A note that a locked controller may hide per-LED control.',1],
+ ['plan','Plan your build','The length, LEDs, power, supply, fuse, wire and feeds.',1],
+ ['drop','Voltage drop','The volts lost in the feed cable.',1],
+ ['parts','Parts you may need','The parts your numbers point to, with search links.',1],
+ ['diag','Wiring diagram','The drawing of the controller, supply, fuse and feeds.',1],
+ ['tiers','Three ways to build it','The bare minimum, recommended and other builds.',0],
+ ['wled','Set up WLED','The step-by-step WLED guide.',0],
+ ['fastled','Use FastLED','The example sketch and its settings.',0],
+ ['table','Which tool?','The table that compares WLED, ESPHome and FastLED.',0],
+ ['check','Checklist for the build','The tick boxes to take to the build.',1],
+ ['shop','Shopping list','The parts to buy, with search links and your owned marks.',1]
+];
+var PRINT={};
+PSEC.forEach(function(x){PRINT[x[0]]=x[3]});
+try{
+ var saved=JSON.parse(localStorage.getItem('ledstrip.print')||'{}');
+ PSEC.forEach(function(x){if(saved[x[0]]===0||saved[x[0]]===1)PRINT[x[0]]=saved[x[0]]});
+}catch(e){}
+
+function pmeta(key){
+ for(var i=0;i<PSEC.length;i++)if(PSEC[i][0]==key)return PSEC[i];
+ return [key,key,'',0];
+}
+function printBox(key){
+ var s=pmeta(key);
+ return '<label class="pk" title="'+s[2]+'"><input type="checkbox" data-psec="'+key+'" aria-label="Print: '+s[1]+'"'+(PRINT[key]?' checked':'')+'></label>';
+}
+function sec(key,html){return '<div class="sec" data-print-sec="'+key+'">'+printBox(key)+'<div class="secbody">'+html+'</div></div>'}
+function savePrint(){try{localStorage.setItem('ledstrip.print',JSON.stringify(PRINT))}catch(e){}}
+function syncURL(){
+ try{
+  if(typeof location==='undefined'||!/#s=/.test(location.hash||''))return;
+  history.replaceState(null,'',shareURL());
+ }catch(e){}
+}
+function refreshPrint(){
+ var c=$('card');
+ if(!c||!c.querySelectorAll)return;
+ c.querySelectorAll('[data-psec]').forEach(function(b){b.checked=!!PRINT[b.dataset.psec]});
+ c.querySelectorAll('[data-print-sec]').forEach(function(el){el.classList.toggle('print-off',!PRINT[el.dataset.printSec])});
+}
+function setPrint(name){
+ PSEC.forEach(function(x){PRINT[x[0]]=name=='all'?1:name=='check'?(x[0]=='check'?1:0):x[3]});
+ savePrint();
+ refreshPrint();
+ syncURL();
+}
+
+function openForPrint(){
+ try{
+  document.querySelectorAll('#card details').forEach(function(d){if(!d.open){d.open=true;d.dataset.printopen='1'}});
+ }catch(e){}
+}
+function closeAfterPrint(){
+ try{
+  document.querySelectorAll('#card details[data-printopen]').forEach(function(d){d.open=false;delete d.dataset.printopen});
+ }catch(e){}
+}
+
+/* ---------- copy ---------- */
+function copyText(text,btn,html){
+ var old=btn.textContent,fin=function(ok){
+  btn.textContent=ok?'Copied':'Copy failed';
+  try{setTimeout(function(){btn.textContent=old},1600)}catch(e){}
+ };
+ var fallback=function(){
+  try{
+   var ta=document.createElement('textarea');
+   ta.value=text;
+   ta.setAttribute('readonly','');
+   ta.style.position='fixed';ta.style.opacity='0';
+   document.body.appendChild(ta);
+   ta.select();
+   var ok=document.execCommand('copy');
+   document.body.removeChild(ta);
+   fin(ok);
+  }catch(e){fin(false)}
+ };
+ var clip=typeof navigator!=='undefined'?navigator.clipboard:null;
+ var plain=function(){
+  if(clip&&clip.writeText)clip.writeText(text).then(function(){fin(true)},fallback);
+  else fallback();
+ };
+ if(html&&clip&&typeof ClipboardItem!=='undefined'){
+  try{
+   clip.write([new ClipboardItem({
+    'text/html':new Blob([html],{type:'text/html'}),
+    'text/plain':new Blob([text],{type:'text/plain'})
+   })]).then(function(){fin(true)},plain);
+   return;
+  }catch(e){}
+ }
+ plain();
+}
+
+/* ---------- theme ---------- */
+function loadTheme(){try{var t=localStorage.getItem(KEY);if(t&&THEMES.indexOf(t)>-1)ti=THEMES.indexOf(t)}catch(e){}}
+function applyTheme(save){
+ var t=THEMES[ti];
+ try{document.documentElement.setAttribute('data-theme',t)}catch(e){}
+ var b=$('theme');if(b)b.textContent='Theme: '+t;
+ if(save){try{localStorage.setItem(KEY,t)}catch(e){}}
+}
+
+/* ---------- start ---------- */
+loadTheme();applyTheme(false);reset();
+restore();
+var tb=$('theme');
+if(tb)tb.onclick=function(){ti=(ti+1)%THEMES.length;applyTheme(true)};
+var hm=$('home');
+if(hm)hm.onclick=startOver;
+if(typeof window!=='undefined'&&window.addEventListener){
+ window.addEventListener('beforeprint',openForPrint);
+ window.addEventListener('afterprint',closeAfterPrint);
+}
+render(false);
+})();
 </script>
 </body>
 </html>
